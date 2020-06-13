@@ -1,6 +1,6 @@
-1. Tabular CSV plugin overview
-2. TOML Syntax
-3. Configuration Fields
+1. [[Tabular CSV plugin overview]]
+2. [[TOML Syntax]]
+3. [[Configuration Fields]]
     1. [[Abstract classes]]
         1. [[Core]]
         2. [[Timestamp]]
@@ -19,4 +19,4 @@
     11. [[AdcpDischarges]]
     12. [[PanelDischargeSummaries]]
     13. [[MeterCalibrationEquations]]
-4. Examples
+4. [[Examples]]
