@@ -1,0 +1,35 @@
+# DischargeActivity Details
+
+The DischargeActivity definition derives from the [TimeRangeActivity](./TimeRangeActivity) definition, and includes all of the base class properties.
+
+| PropertyName | Required | Description |
+|---|---|---|
+| TotalDischarge | Y | |
+| ChannelName | N | |
+| Party | N | |
+| MeasurementId | N | |
+| DischargeUnitId | N | |
+| AreaUnitId | N | |
+| AreaValue | N | |
+| DistanceUnitId | N | |
+| WidthValue | N | |
+| VelocityUnitId | N | |
+| MeanIndexVelocity | N | |
+| ShowInDataCorrection | N | |
+| ShowInRatingDevelopment | N | |
+| PreventAutomaticPublishing | N | |
+| AdjustmentType | N | |
+| AdjustmentAmount | N | |
+| ReasonForAdjustment | N | |
+| GradeCode | N | |
+| GradeName | N | |
+| UncertaintyType | N | |
+| QualityAssuranceComments | N | |
+| QuantitativeUncertainty | N | |
+| QualitativeUncertainty | N | |
+| MeanGageHeightDurationHours | N | |
+| ManuallyCalculatedMeanGageHeight | N | |
+| MeanGageHeightDifferenceDuringVisit | N | |
+| GageHeightMeasurement | N | |
+| GageHeightMeasurements | N | |
+
