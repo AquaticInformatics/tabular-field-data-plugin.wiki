@@ -17,6 +17,6 @@
     9. [[LevelSurveyMeasurement]]
     10. [[GageHeightMeasurement]]
     11. [[AdcpDischarge]]
-    12. [[ManualGaugingDischarge]]
+    12. [[PanelDischargeSummary]]
     13. [[MeterCalibrationEquation]]
 4. Examples
