@@ -1,6 +1,6 @@
-# ManualGaugingDischarge Details
+# PanelDischargeSummaryDetails
 
-The ManualGaugingDischarge definition derives from the [DischargeActivity](./DischargeActivity) definition, and includes all of the base class properties.
+The PanelDischargeSummarydefinition derives from the [DischargeActivity](./DischargeActivity) definition, and includes all of the base class properties.
 
 | PropertyName | Required | Description |
 |---|---|---|
