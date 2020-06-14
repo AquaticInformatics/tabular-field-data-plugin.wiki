@@ -28,13 +28,12 @@ Type = 'DateTimeOnly'
 [Reading]
 ColumnHeader = 'Value'
 ParameterId = 'TA'
-UnitId = 'degC'
 
 [Reading.UnitId]
 ColumnHeader = 'Unit'
 Alias = 'Units'
 
-[[Aliases.Units]]
+[Aliases.Units]
 '°C' = 'degC'
 '°F' = 'degF'
 ```
