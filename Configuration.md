@@ -14,20 +14,20 @@ The Configuration definition derives from the [TimeRangeActivity](./TimeRangeAct
 | FirstDataRowIsColumnHeader | N | |
 | CommentLinePrefix | N | |
 | StrictMode | N | |
-| Aliases | N | |
 | Location | N | |
 | [[Visit]] | N | |
-| ControlCondition | N | |
+| [[ControlCondition]] | N | |
 | Reading | N | |
-| Readings | N | |
+| [[Readings]] | N | |
 | Inspection | N | |
-| Inspections | N | |
+| [[Inspections]] | N | |
 | Calibration | N | |
-| Calibrations | N | |
+| [[Calibrations]] | N | |
 | AdcpDischarge | N | |
-| AdcpDischarges | N | |
+| [[AdcpDischarges]] | N | |
 | PanelDischargeSummary | N | |
-| PanelDischargeSummaries | N | |
+| [[PanelDischargeSummaries]] | N | |
 | LevelSurvey | N | |
-| LevelSurveys | N | |
+| [[LevelSurveys]] | N | |
+| [[Aliases]] | N | A powerful configuration mechanism to map values from CSV into different values required by AQTS. |
 
