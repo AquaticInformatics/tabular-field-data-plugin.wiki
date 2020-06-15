@@ -4,7 +4,7 @@ The ControlCondition definition derives from the [Activity](./Activity) definiti
 
 | PropertyName | Required | Description |
 |---|---|---|
-| ConditionType | Y | |
+| ConditionType | N | |
 | UnitId | N | |
 | Party | N | |
 | ControlCleanedType | N | |
