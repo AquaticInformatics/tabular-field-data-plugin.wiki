@@ -5,8 +5,8 @@ The Calibration definition derives from the [Activity](./Activity) definition, a
 | PropertyName | Required | Description |
 |---|---|---|
 | Value | Y | |
-| ParameterId | N | |
-| UnitId | N | |
+| ParameterId | Y | |
+| UnitId | Y | |
 | Party | N | |
 | CalibrationType | N | |
 | Method | N | |
