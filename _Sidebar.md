@@ -20,3 +20,4 @@
     12. [[PanelDischargeSummaries]]
     13. [[MeterCalibrationEquations]]
 4. [[Examples]]
+5. [[Plugin Roadmap]]
