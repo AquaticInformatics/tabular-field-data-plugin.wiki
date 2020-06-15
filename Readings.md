@@ -5,8 +5,8 @@ The Reading definition derives from the [Activity](./Activity) definition, and i
 | PropertyName | Required | Description |
 |---|---|---|
 | Value | Y | |
-| ParameterId | N | |
-| UnitId | N | |
+| ParameterId | Y | |
+| UnitId | Y | |
 | ReadingType | N | |
 | GradeCode | N | |
 | GradeName | N | |
