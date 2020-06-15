@@ -5,6 +5,6 @@ The Timestamp definition derives from the [Column](./Column) definition, and inc
 | PropertyName | Required | Description |
 |---|---|---|
 | Format | Y | |
-| Type | N | |
+| Type | N | Defaults to `DateTimeOffset` |
 | UtcOffset | N | |
 
