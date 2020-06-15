@@ -10,8 +10,10 @@ The Configuration definition derives from the [TimeRangeActivity](./TimeRangeAct
 | PrefaceRowCount | N | |
 | PrefaceEndsWith | N | |
 | PrefaceEndsBefore | N | |
+| PrefaceMustContain | N | |
+| PrefaceMustMatchRegex | N | |
 | MaximumPrefaceLines | N | Defaults to `MaximumPrefaceLines = 50`. When a preface is configured, stop processing if the number of preface lines exceeds this value. Use `MaximumPrefaceLines = 0` to disable this limit check. |
-| FirstDataRowIsColumnHeader | N | |
+| HeaderRowCount | N | |
 | CommentLinePrefix | N | |
 | StrictMode | N | |
 | Location | N | |
