@@ -4,7 +4,7 @@ The Visit definition derives from the [TimeRangeActivity](./TimeRangeActivity) d
 
 | PropertyName | Required | Description |
 |---|---|---|
-| Weather | Y | |
+| Weather | N | |
 | CollectionAgency | N | |
 | CompletedGroundWaterLevels | N | |
 | CompletedLevelSurvey | N | |
