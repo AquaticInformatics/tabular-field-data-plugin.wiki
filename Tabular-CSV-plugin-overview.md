@@ -18,4 +18,8 @@ The plugin can have many active configurations at once, and as CSV files are upl
 
 Configurations are tried in order, according to their `Priority` value. Lower `Priority` values will be tried before higher values. A `Priority` value of 0 or less will disable the configuration from attempting to parse any CSV files.
 
-## Portions
+## Where are the configurations stored?
+
+The answer depends upon where the the Tabular plugin is running.
+
+See [this topic](https://github.com/AquaticInformatics/tabular-field-data-plugin#where-is-each-configuration-file-stored) for details.
