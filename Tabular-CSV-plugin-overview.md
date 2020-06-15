@@ -12,6 +12,16 @@ The Tabular plugin considers each CSV file to have 3 areas:
 - **Header** (an optional area, usually a single line, with one header column for every data column)
 - **DataRows** (the area of repeating data. Each line is parsed indepedently of other data row lines)
 
+Here is sample temperature CSV file, with a 3 line preface, one header row, and two data rows
+
+```csv
+Extracted by AUTODUMP.sql on 2019 October 20
+Authorized user: Susan Smith
+This manual extract was requested to complete a report.
+Location, Time, Temp
+LOC1, 2020-04-01T00:00:00Z, 12.5
+LOC1, 1988-04-01T00:00:00Z, -2.5
+```
 ## Processing sequence
 
 The plugin can have many active configurations at once, and as CSV files are uploaded to the plugin, each configuration will attempt to parse the CSV data according to its configuration. If a configuration is unable to parse the CSV file, then next configuration is tried. The first configuration that can successfully parse the CSV file will "win", and the extracted data will be submitted to AQTS.
