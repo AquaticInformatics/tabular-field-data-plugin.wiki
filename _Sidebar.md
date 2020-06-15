@@ -2,7 +2,7 @@
 2. [[TOML Syntax]]
     1. [[Extracting your column's data from CSV]]
     2. [[String shortcut syntax]]
-    3. [[Single or %double brackets. Which is it?]]
+    3. [[Single or double brackets. Which is it?]]
 3. [[Configuration Fields]]
     1. [[Abstract classes]]
         1. [[Core]]
