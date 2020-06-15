@@ -5,5 +5,5 @@ The LevelSurveyMeasurement definition derives from the [Activity](./Activity) de
 | PropertyName | Required | Description |
 |---|---|---|
 | MeasuredElevation | Y | |
-| ReferencePointName | N | |
+| ReferencePointName | Y | |
 
