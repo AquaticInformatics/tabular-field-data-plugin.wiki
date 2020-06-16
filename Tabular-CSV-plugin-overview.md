@@ -42,6 +42,6 @@ Configurations are tried in order, according to their `Priority` value. Lower `P
 
 ## Where are the configurations stored?
 
-The answer depends upon where the the Tabular plugin is running.
+The answer depends upon where the the Tabular plugin is running, but generally speaking, the configuration files are stored either on the AQTS app server's file system, or in the AQTS database itself.
 
 See [this topic](https://github.com/AquaticInformatics/tabular-field-data-plugin#where-is-each-configuration-file-stored) for details.
