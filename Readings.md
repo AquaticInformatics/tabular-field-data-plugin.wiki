@@ -7,7 +7,7 @@ The Reading definition derives from the [Activity](./Activity) definition, and i
 | Value | Y | |
 | ParameterId | Y | |
 | UnitId | Y | |
-| ReadingType | N | |
+| ReadingType | N | If set, must be one of these values: <br/> - `RoutineBefore` <br/> - `Routine` <br/> - `RoutineAfter` <br/> - `ResetBefore` <br/> - `ResetAfter` <br/> - `CleaningBefore` <br/> - `CleaningAfter` <br/> - `AfterCalibration` <br/> - `ReferencePrimary` <br/> - `Reference` <br/> - `ExtremeMin` <br/> - `ExtremeMax` |
 | GradeCode | N | |
 | GradeName | N | |
 | Method | N | |
