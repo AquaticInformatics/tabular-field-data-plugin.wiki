@@ -4,6 +4,8 @@ The [StageDischargeReadings plugin](https://github.com/AquaticInformatics/stage-
 
 So let's create a configuration that allows those extra properties to be set on imported readings.
 
+(Scroll to the end of the page if you are impatient)
+
 ### Setting a grade on a reading
 
 There are two grade-related properties available on [[Readings]]. Either the `GradeCode` or `GradeName` property can be configured to assign a numeric grade code or a text grade name from your data. If both properties are set, the `GradeName` will be used and the `GradeCode` will be ignored.
@@ -70,4 +72,36 @@ Like grades, any assigned qualifier names must exist in AQTS, so you may need to
 
 ### Setting a reference point on a reading to enable datum conversion
 
-The `ReferencePointName` and `UseLocationDatumAsReference` properties allow a length-based reading to perform datum conversion. Only one of the two properties should exist on any data row. Your configuration can specify both, and your CSV will then need to leave the appropriate columns blank.
+The `ReferencePointName` and `UseLocationDatumAsReference` properties allow a length-based reading to perform datum conversion. Only one of the two properties should exist on any data row. Your configuration can specify both, and your CSV will then need to leave the appropriate columns blank as appropriate.
+
+## The CSV we want to import
+
+```csv
+Location, Time, Parameter, Value, Unit, ReadingType, SubLocation, Comments, Grade, Qualifiers, ReferencePoint, UseLocalAssumedDatum
+LOC1, 2020-04-01 8:15, TA, 12.5, degC, Routine, , Manual air temp reading, GOOD
+LOC2, 2020-04-01 12:35, DepthToWater, 0.8, m, Routine, Pipe 1, Top of casing verification, FAIR, TIDAL;WET, MeasuringPoint
+LOC3, 2020-04-01 23:42, DepthToWater, 0.5, m, Routine, Pipe 1, From ground surface, GOOD, , , true
+```
+
+## A configuration to parse readings with optional grades and qualifiers and reference point values
+
+The TOML configuration which will import it
+
+```toml
+Location = '@Location'
+Time = '@Time | DateTimeOnly | yyyy-MM-d H:m'
+
+[Reading]
+ParameterId = '@Parameter'
+UnitId = '@Unit'
+Value = '@Value'
+ReadingType = '@ReadingType'
+SubLocation = '@SubLocation'
+Comment = '@Comments'
+GradeName = '@Grade'
+ReadingQualifiers = '@Qualifiers'
+ReadingQualifierSeparators = ';'
+ReferencePointName = '@ReferencePoint'
+UseLocationDatumAsReference = '@UseLocalAssumedDatum'
+```
+
