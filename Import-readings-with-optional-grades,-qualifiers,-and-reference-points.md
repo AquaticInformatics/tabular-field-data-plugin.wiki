@@ -85,7 +85,7 @@ LOC3, 2020-04-01 23:42, DepthToWater, 0.5, m, Routine, Pipe 1, From ground surfa
 
 ## A configuration to parse readings with optional grades and qualifiers and reference point values
 
-The TOML configuration which will import it
+The TOML configuration which will import the three readings:
 
 ```toml
 Location = '@Location'
