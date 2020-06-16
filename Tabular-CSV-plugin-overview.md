@@ -2,7 +2,7 @@ The Tabular CSV plugin allows for many types of CSV files to be imported into AQ
 
 The plugin uses a "[[Configuration]]" to describe how to parse its CSV data.
 
-A configuration is a text file which includes instructions on where to find data fields in the CSV file.
+A configuration is a text file using the [[TOML Syntax]] to include instructions on where to find data fields in the CSV file.
 
 ## Areas of a CSV file
 
@@ -34,6 +34,29 @@ Value = '@Temp'
 ParameterId = 'TA'
 UnitId = 'degC'
 ```
+
+## Data rows can be sparse!
+
+A very important behaviour of the Tabular CSV plugin is that it allows _sparse_ data rows.
+
+The plugin will use the configuration determine the largest possible type of activities to be parsed from each data row, but if activity data is omitted from the row, that activity will be skipped.
+
+Consider the following CSV, parsed by the configuration above:
+
+```csv
+Location, Time, Temp
+LOC1, 2020-04-01T00:00:00Z, 12.5
+LOC3, 2018-07-01T00:00:00Z
+LOC2, 1988-04-01T00:00:00Z, -2.5
+```
+
+This will create 3 visits:
+- A visit in LOC1 on April 1st, 2020 with a temperature reading of 12.5 degrees.
+- A visit in LOC2 on April 1st, 1988 with a temperature reading of negative 2.5 degrees.
+- A visit in LOC3 on July 1st, 2018, with no readings at all.
+
+Sparse data row support is a key feature which enables much of the flexibility of the Tabular CSV plugin.
+
 ## Processing sequence
 
 The plugin can have many active configurations at once, and as CSV files are uploaded to the plugin, each configuration will attempt to parse the CSV data according to its configuration. If a configuration is unable to parse the CSV file, then next configuration is tried. The first configuration that can successfully parse the CSV file will "win", and the extracted data will be submitted to AQTS.
