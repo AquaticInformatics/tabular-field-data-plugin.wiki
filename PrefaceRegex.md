@@ -50,7 +50,7 @@ Location = '/^Location:\s*(?<value>[^ ]*)\s*$/'
 Time = '/^Date: (?<value>.*)$/ | DateOnly | yyyy-MMM-d'
 
 [[Times]]
-ColumnHeader = '@Time'
+ColumnHeader = 'Time'
 Format = 'H:m'
 Type = 'TimeOnly'
 
