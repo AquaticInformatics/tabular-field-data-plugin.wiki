@@ -20,7 +20,19 @@ Authorized user: Susan Smith
 This manual extract was requested to complete a report.
 Location, Time, Temp
 LOC1, 2020-04-01T00:00:00Z, 12.5
-LOC1, 1988-04-01T00:00:00Z, -2.5
+LOC2, 1988-04-01T00:00:00Z, -2.5
+```
+
+The following configuration will import the 2 air temperature values as field visit readings in the appropriate locations:
+
+```toml
+Location = '@Location'
+Time = '@Time'
+
+[Reading]
+Value = '@Temp'
+ParameterId = 'TA'
+UnitId = 'degC'
 ```
 ## Processing sequence
 
