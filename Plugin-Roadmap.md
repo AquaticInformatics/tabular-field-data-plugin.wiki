@@ -7,12 +7,6 @@ Default to the first sheet in the workbook, but allow `Configuration.SheetName` 
 
 Excel can do goofy things with dates and times, so we will need to be careful with how those values are treated.
 
-## Support different locales
-
-Add a `Configuration.Culture` property. Default to the .NET Invariant culture, which is `en-US`.
-
-This will enable parsing of floating point numbers with a comma sepatator like `3,14` in French or Spanish locales.
-
 ## Smarter mapping of ESRI UTC offsets
 
 ESRI's popular Survey123 product will export timestamps with an ever-changing definition of a UTC offset.
