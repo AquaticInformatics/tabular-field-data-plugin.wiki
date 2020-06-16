@@ -26,12 +26,27 @@ Format = 'yyyy-MMM-d'
 Type = 'DateTimeOnly'
 
 [Reading]
-ColumnHeader = 'Value'
+Value = ‘@Value'
 ParameterId = 'TA'
 
 [Reading.UnitId]
 ColumnHeader = 'Unit'
 Alias = 'Units'
+
+[Aliases.Units]
+'°C' = 'degC'
+'°F' = 'degF'
+```
+
+Using the string shorthand syntax, the configuration can be made even more concise:
+```toml
+Location = '@Location'
+Time = ‘@Time|yyyy-MMM-d|DateTimeOnly'
+
+[Reading]
+Value = ‘@Value’
+ParameterId = 'TA'
+UnitId = ‘@Unit{Units}’ # Append the {aliasName} pattern to the end of the shorthand string
 
 [Aliases.Units]
 '°C' = 'degC'
