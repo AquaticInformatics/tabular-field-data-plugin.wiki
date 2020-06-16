@@ -13,7 +13,7 @@ Any of the sources can also be [aliased](./Aliases), to map extracted value into
 
 The answer depends upon your data.
 
-We expect **ColumnHeader** and **FixedValue** to be used much more frequently than the **ColumnIndex** or **PrefaceRegex** source types.
+We expect **ColumnHeader** and **FixedValue** to be used much more frequently than the **ColumnIndex** or **[[PrefaceRegex]]** source types.
 
 ### Prefer using **ColumnHeader** over **ColumnIndex** when possible.
 
