@@ -9,6 +9,8 @@ The Activity definition derives from the [Core](./Core) definition, and includes
 
 The `[Time]` and `[[Times]]` properties will be used to combine into a single moment in time.
 
+If no time properties are specified, the start time of the visit will be used as the activity start time.
+
 While a single `Time` property can be enough to contain describe a time, some CSV files will store the date in one column and the time in a another column. Using multiple `[[Times]]` properties to combine the time and date is the solution.
 
 ```csv
