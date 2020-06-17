@@ -4,8 +4,15 @@ The TimeRangeActivity definition derives from the [Activity](./Activity) definit
 
 | PropertyName | Required | Description |
 |---|---|---|
-| StartTime | Y | |
+| StartTime | N | |
 | StartTimes | N | |
 | EndTime | N | |
 | EndTimes | N | |
 
+- The `[StartTime]` and `[[StartTimes]]` properties will be combined into a single start time for the activity.
+- The `[EndTime]` and `[[EndTimes]]` properties will be combined into a single end time for the activity.
+
+The interval for the activity will span from the start to the end.
+
+- If no start nor end time is specified, the activity's `[Time]` and `[[Times]]` properties will be used to create an activity that occurs at that single moment in time.
+- If not= start, end, or activity time is specified, the visit's start and end times will be used. 
