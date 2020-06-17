@@ -86,3 +86,19 @@ Value = '@Water'
 ParameterId = 'TW'
 UnitId = 'degC'
 ```
+
+## Where are these `[singular]` and `[[plural]]` properties used?
+
+Most of the configuration sections have some form of these.
+
+- `[Time]` and `[[Times]]` for all [[Activity]] classes (which is most things).
+- `[StartTime]` and `[[StartTimes]]`, and `[EndTime]` and `[[EndTimes]]` for all [[TimeRangeActivity]] classes
+- `[Comment]`, `[MergeWithComment]`, and `[[MergeWithComments]]` for [[Core]] classes (again, nearly everything)
+
+You'll also see collections of other items in the [[Configuration]] object
+- `[Reading]` and `[[Readings]]`
+- `[Calibration]` and `[[Calibrations]]`
+- `[Inspection]` and `[[Inspections]]`
+- `[LevelSurvey]` and `[[LevelSurveys]]`
+- `[AdcpDischarge]` and `[[AdcpDischarges]]`
+- `[PanelDischargeSummary]` and `[[PanelDischargeSummaries]]`
