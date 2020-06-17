@@ -4,6 +4,33 @@ The Activity definition derives from the [Core](./Core) definition, and includes
 
 | PropertyName | Required | Description |
 |---|---|---|
-| Time | Y | |
+| Time | N | |
 | Times | N | |
 
+The `[Time]` and `[[Times]]` properties will be used to combine into a single moment in time.
+
+While a single `Time` property can be enough to contain describe a time, some CSV files will store the date in one column and the time in a another column. Using multiple `[[Times]]` properties to combine the time and date is the solution.
+
+```csv
+Location, Date, Time, Value
+LOC1, 2020-Apr-2, 12:35, 12.5
+```
+
+```toml
+Location = '@Location'
+
+[[Times]]
+ColumnHeader = 'Date'
+Type = 'DateOnly'
+Format = 'yyyy-MMM-d'
+
+[[Times]]
+ColumnHeader = 'Time'
+Type = 'TimeOnly'
+Format = 'H:m'
+
+[Reading]
+Value = '@Value'
+ParameterId = 'TA'
+UnitId = 'degC'
+```
