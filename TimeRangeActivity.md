@@ -15,4 +15,4 @@ The TimeRangeActivity definition derives from the [Activity](./Activity) definit
 The interval for the activity will span from the start to the end.
 
 - If no start nor end time is specified, the activity's `[Time]` and `[[Times]]` properties will be used to create an activity that occurs at that single moment in time.
-- If not= start, end, or activity time is specified, the visit's start and end times will be used. 
+- If no start, end, nor activity time is specified, the visit's start and end times will be used. 
