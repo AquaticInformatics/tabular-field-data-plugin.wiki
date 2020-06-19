@@ -2,7 +2,7 @@
 
 The [StageDischargeReadings plugin](https://github.com/AquaticInformatics/stage-discharge-readings-field-data-plugin) has been around for a while now, but its fixed CSV format does not support setting the reading grade, qualifiers, or reference point properties on the imported readings.
 
-So let's create a configuration that allows those extra properties to be set on imported readings.
+So let's create a Tabular plugin configuration which allows those extra properties to be set on imported readings.
 
 (Scroll to the end of the page if you are impatient)
 
