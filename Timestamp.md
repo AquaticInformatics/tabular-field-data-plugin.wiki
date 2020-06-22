@@ -32,7 +32,7 @@ If you use the default behaviour (ie. if no `Formats` are explicitly specified) 
 | `2020/05/31 3:25:36.7654321 AM` | `2020-05-31T03:25:36.7654321` | This example shows full 100 nanosecond accuracy. |
 | `Monday june 22 2020 5:47` | `2020-06-22T00:00:00.0000000` | This example includes a day of the week and a full month name. |
 | `1984-October-29` | `1984-10-29T00:00:00.0000000` | There is no time information here, so it defaults to midnight. Using a `Type` of `DateOnly` is recommended here. |
-| `07:35` | `xxxx-xx-xxT07:35:00.0000000` | There is no date information here, so the current date is used. This default will most certaintly be wrong, so using a `Type` of `TimeOnly` is required here. |
+| `07:35` | `xxxx-xx-xxT07:35:00.0000000` | There is no date information here, so the current date is used. Assuming the AQTS app server's date as parsed date component will most certaintly be wrong, so using a `Type` of `TimeOnly` is required here. |
 | `1978/Jul/29 12:00+09:30` | `1978-07-29T12:00:00.0000000+09:30` | This example includes an explicit UTC offset, and should be used with a `Type` of `DateTimeOffset`. |
 
 As you can see, the default method already handles a wide variety of differences in formats, full month names, abbreviated months names, upper and lowercase names, and separators between date components.
