@@ -1,11 +1,13 @@
-Every string property parsed by the Tabular plugin needs to come from one of of four possible sources:
+Every string property parsed by the Tabular plugin needs to come from one of of four possible source types.
 
-| Source | Description | Example |
+Each source type has a supported "short form" syntax, which allows you to set the source from a single string value. This is the recommended approach, but you are always able to use the [longer form](#long-form-vs-short-form-syntax) syntax.
+
+| Source Type | Description | Example "Short form" syntax |
 |---|---|---|
-| **ColumnHeader** | Use the CSV column with the matching name. <br/><br/> The `@` character at the start of the value indicates that this is a columm header. | `Value = '@Water Temp'` <br/><br/>Use the CSV column named `Water Temp` (case-insensitive). |
+| **ColumnHeader** | Use the CSV column with the matching name. <br/><br/> The `@` character at the start of the value indicates that this string is a columm header. | `Value = '@Water Temp'` <br/><br/>Use the CSV column named `Water Temp` (case-insensitive). |
 | **ColumnIndex** | Use the 1-based column index. <br/>Excel-style column names like "AB" are also supported.<br/><br/> The `@#` followed by an integer value indicates that this is a numeric column index. | `Value = '@#3'` <br/><br/> Use the 3rd column from the CSV file. <br/><br/> `Value = '@# AB'` <br/><br/> Use the 28th column from the CSV file.|
 | **FixedValue** | This is a fixed value, specific to your configuration. The data does not appear in your CSV file. | `UnitId = 'degC'` <br/><br/>Always use Celcius temperature units. |
-| **[[PrefaceRegex]]** | Use a .NET Regular Expression to capture a pattern from the preface area and use the captured value. <br/><br/> The regular expression starts and ends with a forward slash `/` to distinguish it from the other 3 sources.  | `Party = '/^Party: (?<value>.*)$/'` <br/><br/>|
+| **[[PrefaceRegex]]** | The value is the same for every data row, and occurs only once in the preface area (the lines which preceed the header and data areas.) <br/><br/> Use a .NET Regular Expression to capture a pattern from the preface area and use the captured value. <br/><br/> The regular expression starts and ends with a forward slash `/` to distinguish it from the other 3 sources.  | `Party = '/^Party: (?<value>.*)$/'` <br/><br/>|
 
 Any of the sources can also be [aliased](./Aliases), to map extracted value into something required by AQUARIUS Time-Series.
 
@@ -13,7 +15,7 @@ Any of the sources can also be [aliased](./Aliases), to map extracted value into
 
 The answer depends upon your data.
 
-We expect **ColumnHeader** and **FixedValue** to be used much more frequently than the **ColumnIndex** or **[[PrefaceRegex]]** source types.
+We expect **ColumnHeader** and **FixedValue** source types to be used much more frequently than the **ColumnIndex** or **[[PrefaceRegex]]** source types.
 
 ### Prefer using **ColumnHeader** over **ColumnIndex** when possible.
 
@@ -67,4 +69,44 @@ ParameterId = 'TA'
 UnitId = 'degC'
 ```
 
-This configuration will parse only parse the first CSV, and will complain loudly when in encounters the 2nd or 3rd CSV format.
+This configuration will parse only parse the first CSV, and will complain loudly when it encounters the 2nd or 3rd CSV format.
+
+### Long form vs. short form syntax
+
+Using the short form syntax is strongly recommended, since the entire source can be represented by a single string, with a few special characters. But you are always able to use the long form if necessary.
+
+Compare this short file to parse the location from the "Location" column, and the time from the "Time" column in the CSV example above.
+
+The previous configurations have been using the short form syntax to specify both **ColumnHeader** and **FixedValue** settings in 7 lines.
+
+```toml
+Location = '@Location' # Short form ColumnHeader
+Time = '@Time'         # Short form ColumnHeader
+
+[Reading]
+Value = '@Value'       # Short form ColumnHeader
+ParameterId = 'TA'     # Short form FixedValue
+UnitId = 'degC'        # Short form FixedValue
+```
+
+The equivalent configuration in long form, takes 14 lines:
+
+```toml
+# Same behaviour, but many more lines to express the same thing
+[Location]
+ColumnHeader = 'Location' # Note there is no leading @ in the long form
+
+[Time]
+ColumnHeader = 'Time' # Again, no leading @ in the long form.
+
+[Reading.Value]
+ColumnHeader = 'Value' # No leading @ here either.
+
+[Reading.ParameterId]
+FixedValue = 'TA' # The same string value as the short form
+
+[Reading.UnitId]
+FixedValue = 'degC' # The same string value as the short form
+```
+
+As your configurations get more complex, the short form syntax helps you keep the overall number of lines as small as practical.
