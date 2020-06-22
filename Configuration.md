@@ -7,18 +7,18 @@ The Configuration definition derives from the [TimeRangeActivity](./TimeRangeAct
 | Id | N | An identification name for this configuration, used in debugging messages when something goes wrong. If omitted, the name of source TOML file or global settings will be used. |
 | Priority | N | Defaults to `Priority = 1`. Configurations are processed in priority order, starting from 1, and incrementing upwards until all configurations have been tried. Configurations with a value of 0 or less and considered disabled. `Priority` values do not need to be unique or consecutive. |
 | Separator | N | Defaults to `Separator = ','`. A single character string, describing the character used to separate columns in the CSV file. If you have tab-delimited file, you would use `Separator = '\t'` |
-| LocaleName | N | Defaults to `LocaleName = "en-US"`. The locale can be used to parse numbers and dates in a specific locale. <br/><br/> Use `Locale = 'es-ES'` to use the generic Spanish locale when parsing values. |
-| PrefaceRowCount | N | |
-| PrefaceEndsWith | N | |
-| PrefaceEndsBefore | N | |
-| PrefaceMustContain | N | |
-| PrefaceMustMatchRegex | N | |
+| LocaleName | N | Defaults to `LocaleName = "en-US"`. The locale can be used to parse numbers and dates in a specific locale. <br/><br/> Use `LocaleName = 'es-ES'` to use the generic Spanish locale when parsing values. |
+| PrefaceRowCount | N | When set, this value specifies an exact number of lines in the preface area. |
+| PrefaceEndsWith | N | When set and when a preface line starts with the given text string, the matching line will be considered to be the last line of the preface area. |
+| PrefaceEndsBefore | N | When set and when a preface line starts with the given text string, the matching line will be considered to be the first line of the header or data areas. |
+| PrefaceMustContain | N | When set, at least one of the preface lines must contain the given text string. If no preface lines match, then no data rows will be processed. |
+| PrefaceMustMatchRegex | N | This is an alternate to the simpler `PrefaceMustContain` property. When set, the entire set of preface lines is matched against the regular expression. If no match is found, then no data rows will be processed. |
 | MaximumPrefaceLines | N | Defaults to `MaximumPrefaceLines = 50`. When a preface is configured, stop processing if the number of preface lines exceeds this value. Use `MaximumPrefaceLines = 0` to disable this limit check. |
-| HeaderRowCount | N | |
+| HeaderRowCount | N | By default, this value will be automatically set to `1` if any **ColumnHeader** source types are used. But you can override the automatic behaviour when needed. |
 | NoDataRowsExpected | N | When `true`, all data must come from a `PrefaceRegex` source. |
-| CommentLinePrefix | N | |
+| CommentLinePrefix | N | If set, and data row which begins with the prefix string will be treated as a comment and the entire data row will be ignored. |
 | [[StrictMode]] | N | Defaults to `StrictMode = true`. Enables or disables some strict configuration validation logic, which will warn you if your configuration makes no sense. |
-| Location | N | |
+| Location | N | If no location is set, then the configuration will not be able to parse data from CSV files uploaded to the main Springboard drop target. Instead, your users will need to open a specific location in Location Details, and then upload the CSV file directly to that selected location. |
 | [[Visit]] | N | |
 | [[ControlCondition]] | N | |
 | Reading | N | |
@@ -35,3 +35,11 @@ The Configuration definition derives from the [TimeRangeActivity](./TimeRangeAct
 | [[LevelSurveys]] | N | |
 | [[Aliases]] | N | A powerful configuration mechanism to map values from CSV into different values required by AQTS. |
 
+## General Configuration properties
+
+- Use the `Priority` value to control the order in which the configurations are processed by the Tabular plugin. Use a `Priority` value of 0 or less to completely disable the configuration.
+- Use the `LocaleName` value to enable parsing of numbers or dates in a different language other than English.
+
+## Use the Preface area to quickly skip parsing of CSV files that don't match your configuration.
+
+If your CSV data data has a preface area (a short number of lines which preceed any header or data rows), then it ise recommended that you set one of the preface-related properties to assert what your data file looks like, so that the plugin can quickly validation those assumptions without trying to process and parse every data row.
