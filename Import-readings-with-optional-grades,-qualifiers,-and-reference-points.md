@@ -89,7 +89,7 @@ The TOML configuration which will import the three readings:
 
 ```toml
 Location = '@Location'
-Time = '@Time | DateTimeOnly | yyyy-MM-d H:m'
+Time = '@Time'
 
 [Reading]
 ParameterId = '@Parameter'
