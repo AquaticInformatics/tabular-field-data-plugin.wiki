@@ -15,6 +15,7 @@ The Configuration definition derives from the [TimeRangeActivity](./TimeRangeAct
 | PrefaceMustMatchRegex | N | |
 | MaximumPrefaceLines | N | Defaults to `MaximumPrefaceLines = 50`. When a preface is configured, stop processing if the number of preface lines exceeds this value. Use `MaximumPrefaceLines = 0` to disable this limit check. |
 | HeaderRowCount | N | |
+| NoDataRowsExpected | N | When `true`, all data must come from a `PrefaceRegex` source. |
 | CommentLinePrefix | N | |
 | [[StrictMode]] | N | Defaults to `StrictMode = true`. Enables or disables some strict configuration validation logic, which will warn you if your configuration makes no sense. |
 | Location | N | |
