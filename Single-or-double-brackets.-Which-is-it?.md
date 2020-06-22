@@ -4,7 +4,7 @@ You should keep things simple and use `[single]` brackets for a section name, wh
 
 There are a few sections which can occur multiple times in an object. Those sections will typically match both a `[SingularName]` section in single square brackets and multiple `[[PluralNames]]` sections in double square brackets.
 
-If you are only parsing on of the items per row, you can choose either the singlular or plural form syntax.
+If you are only parsing one of the items per row, you can choose either the singlular or plural form syntax.
 If you are parsing multiple items per row, you will need to use the plural double bracket form.
 
 This approach tends to make the simpler configurations a bit more readable.
