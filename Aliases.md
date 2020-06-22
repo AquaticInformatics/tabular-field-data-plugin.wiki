@@ -38,7 +38,7 @@ Alias = 'Units'
 '°F' = 'degF'
 ```
 
-Using the string shorthand syntax, the configuration can be made even more concise:
+Using the string short form syntax, the configuration can be made even more concise:
 ```toml
 Location = '@Location'
 Time = '@Time|yyyy-MMM-d|DateTimeOnly'
@@ -46,7 +46,7 @@ Time = '@Time|yyyy-MMM-d|DateTimeOnly'
 [Reading]
 Value = '@Value'
 ParameterId = 'TA'
-UnitId = '@Unit{Units}' # Append the {aliasName} pattern to the end of the shorthand string
+UnitId = '@Unit{Units}' # Append the {aliasName} pattern to the end of the short form string
 
 [Aliases.Units]
 '°C' = 'degC'
