@@ -1,5 +1,7 @@
 The Tabular CSV plugin allows for many types of CSV files to be imported into AQUARIUS Time Series as field visits.
 
+[Test drive the plugin here](https://aquaticinformatics.github.io/tabular-field-data-plugin/test-drive/), from the comfort of your browser!
+
 The plugin uses a "[[Configuration]]" to describe how to parse its CSV data.
 
 A configuration is a text file using the [[TOML Syntax]] to include instructions on where to find data fields in the CSV file.
