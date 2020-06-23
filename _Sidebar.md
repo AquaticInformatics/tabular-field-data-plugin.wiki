@@ -1,3 +1,4 @@
+0. [Test drive the plugin here](https://aquaticinformatics.github.io/tabular-field-data-plugin/test-drive/), from the comfort of your browser!
 1. [[Tabular CSV plugin overview]]
 2. [[TOML Syntax]]
     1. [[Extracting property values from CSV]]
