@@ -70,3 +70,9 @@ Configurations are tried in order, according to their `Priority` value. Lower `P
 The answer depends upon where the the Tabular plugin is running, but generally speaking, the configuration files are stored either on the AQTS app server's file system, or in the AQTS database itself.
 
 See [this topic](https://github.com/AquaticInformatics/tabular-field-data-plugin#where-is-each-configuration-file-stored) for details.
+
+| System | TOML storage location | Configuration filenames |
+|---|---|---|
+| AQTS 2020.1<br/>AQTS 2019.4 | `%ProgramData%\Aquatic Informatics\AQUARIUS Server\Configuration\TabularCSV` <br/><br/> You may need to create this folder on the AQTS app server. | Configuration files can have any name, but must use the `.toml` file extension. |
+| Field Visit Hot Folder Service | `%ProgramData%\Aquatic Informatics\AQUARIUS Server\Configuration\TabularCSV` <br/><br/> You may need to create this folder on the computer running the Field Visit Hot Folder Service. | Configuration files can have any name, but must use the `.toml` file extension. |
+| AQTS 2020.2-or-newer | Stored in the DB as Global Settings, editable from the System Config page. <br/><br/> Hooray! You don't need direct access to the AQTS app server file system! | **Group**: `FieldDataPluginConfig-TabularCsv`<br/>**Key**: _A name you choose_ (alphanumeric, underscore, or dashes. No whitespace or periods)<br/>**Value**: _Paste your multi-line TOML configuration text here_ |
