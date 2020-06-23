@@ -10,6 +10,52 @@ The Timestamp definition derives from the [Column](./Column) definition, and inc
 
 Accurately parsing timestamps can be a tricky thing, and the Tabular plugin provides extremely fine control over how your date & time values are extracted from your CSV data.
 
+## When would I use multiple `[[Times]]` column definitions instead of a single `Time` definition?
+
+Use a single `Time` definition when your timestamp contains both date and time information in a single source. Hopefully this is the case for most data, since that means a simpler configuration (simpler is always better!).
+
+But you will need to use multiple `[[Times]]` sections if your date and time information is split across multiple CSV columns.
+
+If your CSV was shaped like this (notice the introduction of a comma separating the date from the time):
+
+```csv
+The Location, The Date, The Time, The Temperature
+LOC1, 2020-Jun-12, 12:35, 20.5
+LOC2, 1988-Feb-8, 15:10, -3.5
+```
+
+Then this TOML configuration would parse it:
+```toml
+Location = '@The Location'
+
+[[Times]]
+ColumnHeader = 'The Time'
+Type = 'TimeOnly' # Pull the time from this column
+
+[[Times]]
+ColumnHeader = 'The Date'
+Type = 'DateOnly' # Pull the date from this column
+
+[Reading]
+Value = '@The Temperature'
+ParameterId = 'TA'
+UnitId = 'degC'
+```
+
+This configuration would also work, using the "short form" for the first `Time` property, and a long form `[[Times]]` section for the 2nd property.
+```toml
+Location = '@The Location'
+Time = '@The Time | TimeOnly' # Just pull the time from this column
+
+[[Times]]
+ColumnHeader = 'The Date'
+Type = 'DateOnly' # Pull the date from this column
+
+[Reading]
+Value = '@The Temperature'
+ParameterId = 'TA'
+UnitId = 'degC'
+```
 ## What does the default date-time parsing support?
 
 By default, without specifying any properties aside from the source of time data (ie. usually the CSV column holding the date and time text), the plugin will assume that dates and times are in the same UTC offset as the location owning the field data, in the configuration's `LocaleName`.
