@@ -1,9 +1,10 @@
-0. [Test drive the plugin here](https://aquaticinformatics.github.io/tabular-field-data-plugin/test-drive/), from the comfort of your browser!
+0. [Test drive the plugin here](https://aquaticinformatics.github.io/tabular-field-data-plugin/test-drive/)
 1. [[Tabular CSV plugin overview]]
-2. [[TOML Syntax]]
+2. [[Use with the FieldVisitHotFolderService]]
+3. [[TOML Syntax]]
     1. [[Extracting property values from CSV]]
     2. [[Single or double brackets. Which is it?]]
-3. [[Configuration Fields]]
+4. [[Configuration Fields]]
     1. [[Abstract classes]]
         1. [[Core]]
         2. [[Timestamp]]
@@ -22,5 +23,5 @@
     11. [[AdcpDischarges]]
     12. [[PanelDischargeSummaries]]
     13. [[MeterCalibrationEquations]]
-4. [[Examples]]
-5. [[Plugin Roadmap]]
+5. [[Examples]]
+6. [[Plugin Roadmap]]
