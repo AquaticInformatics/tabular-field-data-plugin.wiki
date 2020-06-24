@@ -5,7 +5,7 @@ The Timestamp definition derives from the [Column](./Column) definition, and inc
 | PropertyName | Required | Description |
 |---|---|---|
 | Formats | N | An array of date time format pattern strings. When empty, the plugin will attempt to parse the timestamp using the configurations's `LocaleName` property. This is usually the best choice, since it accepts the widest possible set of formats without allowing accidental month/day ambiguity.<br/><br/> Any .NET custom date and time [format specifier](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings) is supported. |
-| Type | N | Defaults to `DateTimeOnly`. Must be one of: <br/> - `DateOnly` <br/> - `TimeOnly` <br/> - `DateTimeOnly` <br/> - `DateTimeOffset` <br/> - `DateAndSurvey123Offset` |
+| Type | N | Defaults to `DateTimeOnly`. Must be one of: <br/> - `DateOnly` <br/> - `TimeOnly` <br/> - `DateTimeOnly` <br/> - `DateTimeOffset` <br/> - `DateAndSurvey123Offset` <br/><br/>See the [Merge behaviour](#merge-behaviour-of-different-type-values) section for details. |
 | UtcOffset | N | A UTC offset in one of these forms: <br/> - `+H` <br/> - `-H` <br/> - `+H:mm` <br/> - `-H:mm` <br/><br/> When not set, the UTC offset of the location owning the visit will be used. |
 
 Accurately parsing timestamps can be a tricky thing, and the Tabular plugin provides extremely fine control over how your date & time values are extracted from your CSV data.
@@ -84,3 +84,42 @@ If you use the default behaviour (ie. if no `Formats` are explicitly specified) 
 As you can see, the default method already handles a wide variety of differences in formats, full month names, abbreviated months names, upper and lowercase names, and separators between date components.
 
 If you set the configuration to a different `LocaleName` like `es-ES` for Spanish, then `Lunes Junio 22 2020 17:05` would be parsed correctly as `2020-06-22T17:05:00.0000000`.
+
+## Merge behaviour of different `Type` values
+
+When your configuration uses more than one timestamp column, the extracted date and time is merged together according to these rules:
+
+| `Type` value | Merge behaviour | Example `Format` |
+| --- | --- | --- |
+| DateOnly | The newly parsed date replaces the current date.<br/><br/>The current time of day and UTC offset are retained.| `yyyy-M-d` matches all 1-or-2 digit months and day patterns. |
+| TimeOnly | The newly parsed time replaces the current time.<br/><br/>The current date and UTC offset are retained.| `H:m` matches all 1-or-2 digit hour & minute patterns on a 24-hour clock. |
+| DateTimeOnly | The newly parsed date and time replaces the current date and time.<br/><br/>The current UTC offset is retained.| `yyyy-M-d H:m:s` matches a date time. |
+| DateTimeOffset | The newly parsed date, time, and offset are used.<br/><br/>None of the current timestamp components are retained.| [`O`](https://docs.microsoft.com/en-us/dotnet/standard/base-types/standard-date-and-time-format-strings#the-round-trip-o-o-format-specifier) matches any ISO 8601 timestamp. |
+| DateAndSurvey123Offset | The newly parsed date replaces the current date.<br/>The newly parsed **time of day** replaces the current UTC offset.<br/><br/>The current time of day is retained.| `M/d/yyyy h:m:s tt` will parse US-style dates and a time of day of '7:00:00 AM' as a UTC offset of -7 hours.<br/><br/>See the [Survey123](#what-is-the-dateandsurvey123offset-format) section for details. |
+
+#### Tips about date and time format patterns
+
+Hopefully you won't need to specify any explicit pattern strings, and the default date & time parsing behaviour will just work.
+
+But sometimes data arrives in non-standard formats, and that is when you will need to assign one or more pattern strings to the `Formats` array. The first pattern to match your data will "win".
+
+Pattern strings in the `Formats` array are [.NET custom date/time format strings](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings).
+
+These format strings can be rather fussy to deal with, so take care to consider some of the common edge cases:
+- Format strings are case-sensitive. Common mistakes are made for month-vs-minute and 24-hour-vs-12-hour patterns.
+- Uppercase ['M'](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings#M_Specifier) matches month digits, between 1 and 12.
+- Lowercase ['m'](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings#mSpecifier) matches minute digits, between 0 and 59.
+- Uppercase ['H'](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings#H_Specifier) matches 24-hour hour digits, between 0 and 23.
+- Lowercase ['h'](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings#hSpecifier) matches 12-hour hour digits, between 1 and 12, and require a ['t' or 'tt'](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings#tSpecifier) pattern to distinguish AM from PM.
+- Prefer single-character patterns when possible, since they match double-digit values as well. Eg. 'H:m' will match '2:35' and '14:35', but 'HH:mm" will not match '2:35' since the 'HH' means exactly-2-digits.
+
+## What is the `DateAndSurvey123Offset` format?
+
+ESRI's popular [Survey123](https://survey123.arcgis.com/) product will often export its date and time information in a very strange format.
+
+ESRI, if you are listening, this is the most bizarre UTC offset representation I have seen in quite a while.
+
+Survey123 often supplies a text string containing a date plus a non-standard definition of the UTC offset.
+
+
+Different versions of Survey123
