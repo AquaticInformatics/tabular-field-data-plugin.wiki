@@ -117,9 +117,26 @@ These format strings can be rather fussy to deal with, so take care to consider 
 
 ESRI's popular [Survey123](https://survey123.arcgis.com/) product will often export its date and time information in a very strange format.
 
-ESRI, if you are listening, this is the most bizarre UTC offset representation I have seen in quite a while.
+ESRI, if you are listening, this is the most bizarre UTC offset representation we have seen in quite a while.
 
 Survey123 often supplies a text string containing a date plus a non-standard definition of the UTC offset.
 
+We've seen dates from Survey123 come as a combination of a Date plus what looks like a time but is actually an offset from UTC.
 
-Different versions of Survey123
+Eg. `12/31/2019 7:00:00 AM` would represent Dec 31 2019, in UTC-07:00. So that time portion is "the time in UTC when your local timezone is midnight". That is very, very strange.
+
+Since September of 2019, some Survey123 customers (but not all?) have seen 12 hours added to their already-non-standard offset. So the text would become `12/31/2019 7:00:00 PM`. Agh! This is madness!
+
+So how can the Tabular plugin cope with these inconsistencies? You have a few choices available:
+
+1) Use the `DateOnly` instead
+
+If you change the `Type` from `DateAndSurvey123Offset` to the simpler `DateOnly` value, then the weird ESRI time-that-is-really-an-offset-but-not-quite will be ignored, and the location's UTC offset will be used.
+
+This is probably the most robust workaround.
+
+2) Keep using `DateAndSurvey123Offset`, but set an explicit `UtcOffset` value
+
+```toml
+Time = '@TheTime | DateAndSurvey123Offset | UTC-07:00' # Force all Survey123 timestamps into UTC-7
+```
