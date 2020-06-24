@@ -1,8 +1,16 @@
+The [Field Visit Hot Folder Service](https://github.com/AquaticInformatics/aquarius-field-data-framework/tree/master/src/FieldVisitHotFolderService#field-visit-hot-folder-service) can be used with any plugin (including the Tabular CSV plugin) to:
+- Monitoring a folder for new files (like your CSV file)
+- Parse data any detected files with any plugin (including Tabular)
+- Connect to your AQTS system and figure out which data is "new"
+- Only upload the new field data to AQTS, avoiding the creation of any duplicate field data.
+
+### The Tabular CSV plugin can allow you to create many, many visits from a single CSV file.
+
 The Tabular CSV plugin makes it easy to import many rows of data.
 
 The plugin also makes it **suprisingly easy** to run out of disk space on your AQTS app server if you are not careful.
 
-The [Field Visit Hot Folder Service](https://github.com/AquaticInformatics/aquarius-field-data-framework/tree/master/src/FieldVisitHotFolderService#field-visit-hot-folder-service) can be used to avoid this problem.
+The [Field Visit Hot Folder Service](https://github.com/AquaticInformatics/aquarius-field-data-framework/tree/master/src/FieldVisitHotFolderService#field-visit-hot-folder-service) can be used to avoid this problem too.
 
 ### The Problem: Each uploaded visit gets its own copy of the original CSV data
 
