@@ -52,7 +52,7 @@ The single-quote form is preferred over the double-quote form because the double
 Strings can contain any valid Unicode character, including emojis.
 
 ```toml
-Comment = "This measurement was bad! 💩" # I'm not sure if emoji support is a good thing or a bad thing, but it is valid.
+Comment = "This measurement was bad! 💩" # OK, this is valid, but is it a good thing or a bad thing?
 ```
 
 Strings can also span multiple lines if surrounded by triple single or triple double quotes.
