@@ -15,7 +15,8 @@ The TOML files used by the Tabular CSV plugin have the following characteristics
 - The `#` character starts a comment which extends to the end of the line.
 
 Some useful characteristics about properties:
-- Property _`values`_ can be numbers, boolean values `true` or `false`, or quoted strings (single or double quotes).
+- Property _`values`_ can be numbers, boolean values `true` or `false`, or quoted strings.
+- Quoted strings can be enclosed in either single quotes (preferred) or double quotes. See [this section](#toml-strings) for details.
 - A _`property`_ can be set only once per configuration. If you accidentally copy and paste a _`property = value`_ line in the same section, your configuration will be reported as invalid.
 
 The Tabular CSV plugin adds some improvements on top of regular TOML, to make your integration even more robust:
@@ -31,3 +32,11 @@ Location = '@Location'
 # And here we pull the timestamp from the 2nd CSV column, no matter what its name is. This might be brittle!
 Time = 2
 ```
+### TOML strings
+
+TOML strings can be either single quoted (preferred) like `Name = 'Some value'` or double-quoted like `Name = "Some value"`.
+
+The quote character you use at the start of the string must be used at the end of the string.
+
+The single-quote form is preferred over the double-quote form because the double-quote form treats the backslash character `\` as a special character, used to escape certain values. A Tabular configuration will not need that functionality, so all the examples in this wiki will use the single-quote form, to reduce the likelihood of copy-and-paste errors giving you grief later on.
+ 
