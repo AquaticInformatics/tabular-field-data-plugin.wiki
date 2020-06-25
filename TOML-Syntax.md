@@ -34,9 +34,39 @@ Time = 2
 ```
 ### TOML strings
 
-TOML strings can be either single quoted (preferred) like `Name = 'Some value'` or double-quoted like `Name = "Some value"`.
+TOML strings can be either a single quoted string (the preferred form, called a "literal string" in the TOML spec) or a double-quoted string )called a "basic string" in the TOML spec).
 
 The quote character you use at the start of the string must be used at the end of the string.
 
+```toml
+# These two string definitions are equivalent. They just use different quoting styles.
+
+SomeProperty = 'Some Value' # A literal string in single quotes. The preferred format for Tabular configurations.
+SomeProperty = "Some Value" # A basic string in double quotes, which treats a backslash as "special"
+```
+
+The [official TOML guide](https://toml.io/en/v1.0.0-rc.1#section-7) has very good examples of the differences between literal and basic strings.
+
 The single-quote form is preferred over the double-quote form because the double-quote form treats the backslash character `\` as a special character, used to escape certain values. A Tabular configuration will not need that functionality, so all the examples in this wiki will use the single-quote form, to reduce the likelihood of copy-and-paste errors giving you grief later on.
- 
+
+Strings can contain any valid Unicode character, including emojis.
+
+```toml
+Comment = "This measurement was bad! 💩" # I'm not sure if emoji support is a good thing or a bad thing, but it is valid.
+```
+
+Strings can also span multiple lines if surrounded by triple single or triple double quotes.
+
+```toml
+# Import your novel as a comment.
+Comment = '''
+It was a dark and stormy night.
+The sea was calm.
+
+But wait! What is that I see on the horizon?
+
+... To be continued ...
+'''
+```
+
+Multiline strings can be useful to document complex [[PrefaceRegex]] patterns.
