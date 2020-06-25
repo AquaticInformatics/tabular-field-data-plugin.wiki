@@ -83,7 +83,7 @@ ParameterId = '/^Parameter: (?<value>[^ ]*) \(/'
 # This is the same expression, with IgnorePatternWhitespace enabled, but still on a single line.
 # Note how the blank spaces had to be changed to a \s pattern,
 # This still is super cryptic and not very helpful.
-ParameterId = '/^Parameter:\s(?<value>[^\s]*)\s\( # Wow I can add a comment here./x'
+ParameterId = '/^Parameter:\s(?<value>[^\s]*)\s\( # Wow I can add a comment here, but who cares?/x'
 
 # Now let's use a multiline literal string with IgnorePatternWhitespace to better document this beast.
 ParameterId = '''/
