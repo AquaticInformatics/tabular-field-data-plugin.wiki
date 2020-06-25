@@ -31,6 +31,9 @@ The following configuration will import the 2 air temperature values as field vi
 Location = '@Location'
 Time = '@Time'
 
+[Visit]
+Party = '/^Authorized user: (?<value>.*)$/' # Extract the party from the preface using a regular expression
+
 [Reading]
 Value = '@Temp'
 ParameterId = 'TA'
