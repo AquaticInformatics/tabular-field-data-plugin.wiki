@@ -3,7 +3,8 @@
 2. [[Use with the FieldVisitHotFolderService]]
 3. [[TOML Syntax]]
     1. [[Extracting property values from CSV]]
-    2. [[Single or double brackets. Which is it?]]
+    2. [[PrefaceRegex]] can grab values from anywhere
+    3. [[Single or double brackets. Which is it?]]
 4. [[Configuration Fields]]
     1. [[Abstract classes]]
         1. [[Core]]
