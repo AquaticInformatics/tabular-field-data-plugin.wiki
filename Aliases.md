@@ -40,15 +40,21 @@ Alias = 'Units'
 
 Using the string short form syntax, the configuration can be made even more concise:
 ```toml
-Location = '@Location'
-Time = '@Time|yyyy-MMM-d|DateTimeOnly'
+# Append the {aliasName} pattern to the end of a short form string
+Location = '@Location{Locations}'
+Time = '@Time'
 
 [Reading]
 Value = '@Value'
 ParameterId = 'TA'
-UnitId = '@Unit{Units}' # Append the {aliasName} pattern to the end of the short form string
+UnitId = '@Unit{Units}' 
 
 [Aliases.Units]
 '°C' = 'degC'
 '°F' = 'degF'
+
+[Aliases.Locations]
+'Loc1' = 'LOCATION1'
+'Loc2' = 'GWX0005J'
 ```
+
