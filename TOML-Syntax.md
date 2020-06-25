@@ -1,4 +1,4 @@
-The format of the configuration description looks a bit like older Windows INI files, but is actually the [TOML format](https://github.com/toml-lang/toml/blob/master/README.md#example). (TOML was invented by the guy who invented GitHub, the site you are on right now. Thanks Tom!)
+The format of the configuration description looks a bit like older Windows INI files, but is actually the [TOML format](https://toml.io/en/). (TOML was invented by the guy who also invented GitHub, the site you are on right now. Thanks Tom!)
 
 You won't really need to understand the inner workings of TOML in order to use the Tabular CSV plugin. Instead you'll just need to read through these wiki [[Examples]], find something similar to your data, and modify the configuration from there.
 
