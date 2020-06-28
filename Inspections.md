@@ -4,7 +4,7 @@ The Inspection definition derives from the [Activity](./Activity) definition, an
 
 | PropertyName | Required | Description |
 |---|---|---|
-| InspectionType | Y | |
+| InspectionType | Y | Must be one of: <br/> - `BubbleGage` <br/> - `CrestStageGage` <br/> - `WireWeightGage` <br/> - `MaximumMinimumGage` <br/> - `WaterQuality` <br/> - `FieldMeter` <br/> - `Other` |
 | SubLocation | N | |
 | MeasurementDeviceManufacturer | N | |
 | MeasurementDeviceModel | N | |
