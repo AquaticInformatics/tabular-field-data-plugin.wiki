@@ -20,7 +20,7 @@ The Reading definition derives from the [Activity](./Activity) definition, and i
 | MeasurementDeviceManufacturer | N | |
 | MeasurementDeviceModel | N | |
 | MeasurementDeviceSerialNumber | N | |
-| ReadingQualifiers | N | |
+| ReadingQualifiers | N | An item ID or name from the configurable `Reading Qualifier Type` list in the System Config page. |
 | ReadingQualifierSeparators | N | |
 | MeasurementDetailsCut | N | |
 | MeasurementDetailsHold | N | |
