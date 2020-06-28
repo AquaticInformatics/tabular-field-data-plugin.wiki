@@ -8,7 +8,7 @@ The Calibration definition derives from the [Activity](./Activity) definition, a
 | ParameterId | Y | |
 | UnitId | Y | |
 | Party | N | |
-| CalibrationType | N | |
+| CalibrationType | N | If set, must be one of: <br/> - `PreCalibration` <br/> - `Calibration` <br/> - `PostCalibration` <br/> - `CheckbarAsFound` <br/> - `CheckbarAsChanged` |
 | Method | N | |
 | Publish | N | |
 | SensorUniqueId | N | |
