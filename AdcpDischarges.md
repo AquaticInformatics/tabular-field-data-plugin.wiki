@@ -6,8 +6,8 @@ The AdcpDischarge definition derives from the [DischargeActivity](./DischargeAct
 |---|---|---|
 | SectionDischarge | Y | |
 | DeviceType | N | |
-| DeploymentMethod | N | |
-| MeterSuspension | N | |
+| DeploymentMethod | N | If set, must be one of: <br/> - `Unspecified` <br/> - `Wading` <br/> - `BridgeUpstreamSide` <br/> - `BridgeDownstreamSide` <br/> - `Cableway` <br/> - `MannedMovingBoat` <br/> - `RemoteControlledBoat` |
+| MeterSuspension | N | If set, must be one of: <br/> - `Unspecified` <br/> - `RigidBoatMount` <br/> - `TetheredBoat` |
 | NumberOfTransects | N | |
 | MagneticVariation | N | |
 | DischargeCoefficientVariation | N | |
@@ -21,7 +21,7 @@ The AdcpDischarge definition derives from the [DischargeActivity](./DischargeAct
 | NavigationMethod | N | |
 | FirmwareVersion | N | |
 | SoftwareVersion | N | |
-| DepthReference | N | |
+| DepthReference | N | If set, must be one of: <br/> - `Unspecified` <br/> - `BottomTrack` <br/> - `VerticalBeam` <br/> - `DepthSounder` <br/> - `Composite` |
 | MeasurementDeviceManufacturer | N | |
 | MeasurementDeviceModel | N | |
 | MeasurementDeviceSerialNumber | N | |
