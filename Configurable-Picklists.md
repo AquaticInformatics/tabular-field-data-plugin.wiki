@@ -19,4 +19,16 @@ BottomEstimateMethod = 'Power' # So would this list name.
 BottomEstimateMethod = 'power' # This will fail (list item match logic is case-sensitive)
 ```
 
+### Tabular CSV properties which map to picklists
+
+These properties map to a configurable drop-down list in the System Config page.
+
+| Item Property | List Name |
+| --- | --- |
+| `[ControlCondition.ConditionType]` | `Condition` |
+| `[ControlCondition.ControlCleanedType]` | `Control Type` |
+| `[Reading.Qualifiers]` | `Reading Qualifier Type` |
+| `[AdcpDischarge.TopEstimateMethod]` | `Top Estimate Method` |
+| `[AdcpDischarge.BottomEstimateMethod]` | `Bottom Estimate Method` |
+| `[AdcpDischarge.NagivationMethod]` | `Navigation` |
 
