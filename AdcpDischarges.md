@@ -15,10 +15,10 @@ The AdcpDischarge definition derives from the [DischargeActivity](./DischargeAct
 | TransducerDepth | N | |
 | VelocityAverageValue | N | |
 | TopEstimateExponent | N | |
-| TopEstimateMethod | N | |
+| TopEstimateMethod | N | An item ID or name from the configurable `Top Estimate Method` list in the System Config page. |
 | BottomEstimateExponent | N | |
-| BottomEstimateMethod | N | |
-| NavigationMethod | N | |
+| BottomEstimateMethod | N | An item ID or name from the configurable `Bottom Estimate Method` list in the System Config page. |
+| NavigationMethod | N | An item ID or name from the configurable `Navigation` list in the System Config page. |
 | FirmwareVersion | N | |
 | SoftwareVersion | N | |
 | DepthReference | N | If set, must be one of: <br/> - `Unspecified` <br/> - `BottomTrack` <br/> - `VerticalBeam` <br/> - `DepthSounder` <br/> - `Composite` |
