@@ -1,0 +1,1 @@
+Each item parsed by the Tabular plugin has a certain number of required fields.
