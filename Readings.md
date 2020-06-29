@@ -4,7 +4,7 @@ The Reading definition derives from the [Activity](./Activity) definition, and i
 
 | PropertyName | Required | Description |
 |---|---|---|
-| Value | Y | |
+| Value | N | |
 | ParameterId | Y | |
 | UnitId | Y | |
 | ReadingType | N | If set, must be one of these values: <br/> - `RoutineBefore` <br/> - `Routine` <br/> - `RoutineAfter` <br/> - `ResetBefore` <br/> - `ResetAfter` <br/> - `CleaningBefore` <br/> - `CleaningAfter` <br/> - `AfterCalibration` <br/> - `ReferencePrimary` <br/> - `Reference` <br/> - `ExtremeMin` <br/> - `ExtremeMax` |
