@@ -5,12 +5,12 @@ The PanelDischargeSummarydefinition derives from the [DischargeActivity](./Disch
 | PropertyName | Required | Description |
 |---|---|---|
 | SectionDischarge | Y | |
-| StartPoint | N | |
-| DischargeMethod | N | |
+| StartPoint | N | If set, must be one of: <br/> - `LeftEdgeOfWater` <br/> - `RightEdgeOfWater` |
+| DischargeMethod | N | If set, must be one of: <br/> - `MidSection` <br/> - `MeanSection` |
 | VelocityAverageValue | N | |
-| VelocityObservationMethod | N | |
-| DeploymentMethod | N | |
-| MeterSuspension | N | |
+| VelocityObservationMethod | N | If set, must be one of: <br/> - `OneAtPointFive` <br/> - `OneAtPointSix` <br/> - `OneAtPointTwoAndPointEight` <br/> - `OneAtPointTwoPointSixAndPointEight` <br/> - `FivePoint` <br/> - `SixPoint` <br/> - `ElevenPoint` <br/> - `Surface` |
+| DeploymentMethod | N | If set, must be one of: <br/> - `Unspecified` <br/> - `Wading` <br/> - `BridgeUpstreamSide` <br/> - `BridgeDownstreamSide` <br/> - `Cableway` <br/> - `Ice` <br/> - `MannedMovingBoat` <br/> - `StationaryBoat` <br/> - `RemoteControlledBoat` <br/> - `Other` <br/> - `Boat` <br/> - `BridgeCrane` |
+| MeterSuspension | N | If set, must be one of: <br/> - `Unspecified` <br/> - `TopSettingWadingRod` <br/> - `RoundRod` <br/> - `PackReel` <br/> - `AReel` <br/> - `BReel` <br/> - `EReel` <br/> - `Handline` <br/> - `RigidBoatMount` <br/> - `TetheredBoat` <br/> - `IceSurfaceMount` |
 | MeterCalibrationManufacturer | N | |
 | MeterCalibrationModel | N | |
 | MeterCalibrationSerialNumber | N | |
