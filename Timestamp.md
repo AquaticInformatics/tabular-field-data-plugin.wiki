@@ -1,6 +1,10 @@
 # Timestamp Details
 
-The Timestamp definition derives from the [Column](./Column) definition, and includes all of the base class properties.
+The Timestamp definition is common to most field data items, since most measured values occur in context to some point in time (or a range of times).
+
+The Tabular plugin supports the full time resolution of AQUARIUS Time-Series, from the start of Year 1 of the Common Era (0001-01-01 00:00) until the end of year 9999 (9999-12-31 23:59:59.9999999), in 100 nanosecond increments. That should cover any timestamp your field data might need to represent.
+
+By default, the Tabular plugin does most of its date & time parsing quite automatically, once you tell it which column(s) to consider.
 
 | PropertyName | Required | Description |
 |---|---|---|
