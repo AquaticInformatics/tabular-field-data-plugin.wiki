@@ -13,7 +13,7 @@
         3. [[Activity]]
         4. [[TimeRangeActivity]]
         5. [[DischargeActivity]]
-    2. [[Required Fields]]
+    2. [[Required Fields and Sparse Rows]]
     3. [[Configurable Picklists]]
     4. [[Configuration]]
     5. [[Visit]]
