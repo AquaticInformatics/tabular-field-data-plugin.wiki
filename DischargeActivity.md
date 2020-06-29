@@ -18,12 +18,12 @@ The DischargeActivity definition derives from the [TimeRangeActivity](./TimeRang
 | ShowInDataCorrection | N | |
 | ShowInRatingDevelopment | N | |
 | PreventAutomaticPublishing | N | |
-| AdjustmentType | N | If set, must be one of: - <br/> `Percentage` - <br/> `Amount` |
+| AdjustmentType | N | If set, must be one of: <br/> - `Percentage` <br/> - `Amount` |
 | AdjustmentAmount | N | |
-| ReasonForAdjustment | N | If set, must be one of: - <br/> `Unspecified` - <br/> `Measured` - <br/> `AdjustedForStorage` - <br/> `AdjustedForOtherFlows` - <br/> `MainChannelFlowOnly` - <br/> `AdjustedForTidalEffect` - <br/> `AdjustedForOtherFactors` |
+| ReasonForAdjustment | N | If set, must be one of: <br/> - `Unspecified` <br/> - `Measured` <br/> - `AdjustedForStorage` <br/> - `AdjustedForOtherFlows` <br/> - `MainChannelFlowOnly` <br/> - `AdjustedForTidalEffect` <br/> - `AdjustedForOtherFactors` |
 | GradeCode | N | |
 | GradeName | N | |
-| UncertaintyType | N | If set, must be one of: - <br/> `None` - <br/> `Quantitative` - <br/> `Qualitative` |
+| UncertaintyType | N | If set, must be one of: <br/> - `None` <br/> - `Quantitative` <br/> - `Qualitative` |
 | QualityAssuranceComments | N | |
 | QuantitativeUncertainty | N | |
 | QualitativeUncertainty | N | |
@@ -32,4 +32,3 @@ The DischargeActivity definition derives from the [TimeRangeActivity](./TimeRang
 | MeanGageHeightDifferenceDuringVisit | N | |
 | GageHeightMeasurement | N | |
 | GageHeightMeasurements | N | |
-
