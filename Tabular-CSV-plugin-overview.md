@@ -62,11 +62,28 @@ This will create 3 visits:
 
 Sparse data row support is a key feature which enables much of the flexibility of the Tabular CSV plugin.
 
-## Processing sequence
+## Processing sequence is controlled by the `Priority` value
 
 The plugin can have many active configurations at once, and as CSV files are uploaded to the plugin, each configuration will attempt to parse the CSV data according to its configuration. If a configuration is unable to parse the CSV file, then next configuration is tried. The first configuration that can successfully parse the CSV file will "win", and the extracted data will be submitted to AQTS.
 
-Configurations are tried in order, according to their `Priority` value. Lower `Priority` values will be tried before higher values. A `Priority` value of 0 or less will disable the configuration from attempting to parse any CSV files.
+Configurations are tried in order, according to their `Priority` value. Lower `Priority` values will be tried before higher values. A `Priority` value of 0 or less will disable the configuration from attempting to parse any CSV files. The `Priority` value defaults to 1, and can be explicitly set anywhere near the top of the configuration, before any `[section]` in square brackets.
+
+```toml
+Location = '@Location'
+Priority = 10 # Make this configuration run after most other configurations
+
+# ... other settings ...
+[Reading]
+# ...
+```
+
+- Each configuration has an integer `Priority` value, which defaults to 1.
+- Configurations with a `Priority` value of 0 or lower are considered disabled, and are never used to parse the CSV files.
+- The remaining configurations (those with a positive `Priority` value) are processed in order, from lowest to highest, until a configuration is able to parse rows from the CSV.
+- `Priority` values don't need to be sequential. It is totally fine to have two configurations, one with `Priority = 12` and another with `Priority = 300`.
+- When two or more configurations have the same `Priority` value, their relative processing order is essentially random.
+- It is fine to have multiple TOML configurations at the same priority, when the CSV header signatures are different enough.
+- But if one configuration's expected header names is a complete subset of another configuration's expected header names, then you'll probably need to tweak their `Priority` values to get sane parsing behaviour.
 
 ## Where are the configurations stored?
 
