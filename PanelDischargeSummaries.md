@@ -18,6 +18,5 @@ The PanelDischargeSummarydefinition derives from the [DischargeActivity](./Disch
 | MeterCalibrationFirmwareVersion | N | |
 | MeterCalibrationSoftwareVersion | N | |
 | MeterType | N | |
-| MeterCalibrationEquation | N | |
-| MeterCalibrationEquations | N | |
+| [`[MeterCalibrationEquation]`](../MeterCalibrationEquations)<br/>[`[[MeterCalibrationEquations]]`](../MeterCalibrationEquations) | N | A list of meter calibration equations. |
 
