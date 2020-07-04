@@ -4,10 +4,8 @@ The TimeRangeActivity definition derives from the [Activity](./Activity) definit
 
 | PropertyName | Required | Description |
 |---|---|---|
-| StartTime | N | |
-| StartTimes | N | |
-| EndTime | N | |
-| EndTimes | N | |
+| [`[StartTime]`](../Timestamp)<br/>[`[[StartTimes]]`](../Timestamp) | N | A list of timestamp definitions, combined into a single starting moment in time. |
+| [`[EndTime]`](../Timestamp)<br/>[`[[EndTimes]]`](../Timestamp) | N | A list of timestamp definitions, combined into a single ending moment in time. |
 
 - The `[StartTime]` and `[[StartTimes]]` properties will be combined into a single start time for the activity.
 - The `[EndTime]` and `[[EndTimes]]` properties will be combined into a single end time for the activity.
