@@ -19,21 +19,20 @@ The Configuration definition derives from the [TimeRangeActivity](./TimeRangeAct
 | CommentLinePrefix | N | If set, and data row which begins with the prefix string will be treated as a comment and the entire data row will be ignored. |
 | [[StrictMode]] | N | Defaults to `StrictMode = true`. Enables or disables some strict configuration validation logic, which will warn you if your configuration makes no sense. |
 | Location | N | If no location is set, then the configuration will not be able to parse data from CSV files uploaded to the main Springboard drop target. Instead, your users will need to open a specific location in Location Details, and then upload the CSV file directly to that selected location. |
-| [[Visit]] | N | |
-| [[ControlCondition]] | N | |
-| Reading | N | |
-| [[Readings]] | N | |
-| Inspection | N | |
-| [[Inspections]] | N | |
-| Calibration | N | |
-| [[Calibrations]] | N | |
-| AdcpDischarge | N | |
-| [[AdcpDischarges]] | N | |
-| PanelDischargeSummary | N | |
-| [[PanelDischargeSummaries]] | N | |
-| LevelSurvey | N | |
-| [[LevelSurveys]] | N | |
-| [[Aliases]] | N | A powerful configuration mechanism to map values from CSV into different values required by AQTS. |
+
+A configuration also has these optional sections, to define item-specific properties to be parsed:
+
+| Sections | Required | Description |
+|---|---|---|
+| [`[Visit]`](../Visit) | N | Visit properties. |
+| [`[ControlCondition]`](../ControlCondition) | N | Control condition properties. |
+| [`[Reading]`](../Readings)<br/>[`[[Readings]]`](../Readings) | N | A list of readings. |
+| [`[Inspection]`](../Inspections)<br/>[`[[Inspections]]`](../Inspections) | N | A list of inspections. |
+| [`[Calibration]`](../Calibrations)<br/>[`[[Calibrations]]`](../Calibrations) | N | A list of calibrations. |
+| [`[AdcpDischarge]`](../AdcpDischarges)<br/>[`[[AdcpDischarges]]`](../AdcpDischarges) | N | A list of ADCP discharges. |
+| [`[PanelDischargeSummary]`](../PanelDischargeSummaries)<br/>[`[[PanelDischargeSummaries]]`](../PanelDischargeSummaries) | N | A list of panel discharge summaries. |
+| [`[LevelSurvey]`](../LevelSurveys)<br/>[`[[LevelSurveys]]`](../LevelSurveys) | N | A list of level surveys. |
+| [`[Aliases]`](../Aliases) | N | A powerful configuration mechanism to map values from CSV into different values required by AQTS. |
 
 ## General Configuration properties
 
