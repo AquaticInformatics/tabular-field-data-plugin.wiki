@@ -6,6 +6,7 @@ The Visit definition derives from the [TimeRangeActivity](./TimeRangeActivity) d
 |---|---|---|
 | Weather | N | |
 | CollectionAgency | N | |
+| Party | N | |
 | CompletedGroundWaterLevels | N | |
 | CompletedLevelSurvey | N | |
 | CompletedRecorderData | N | |
@@ -14,5 +15,4 @@ The Visit definition derives from the [TimeRangeActivity](./TimeRangeActivity) d
 | CompletedBiologicalSample | N | |
 | CompletedSedimentSample | N | |
 | CompletedWaterQualitySample | N | |
-| Party | N | |
 
