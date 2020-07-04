@@ -5,7 +5,7 @@ The Core definition is an abstract class, used to represent some field visit act
 | PropertyName | Required | Description |
 |---|---|---|
 | Comment | N | Sets the comment on the activity. |
-| MergeWithComment <br/> MergeWithComments | N | These properties will be merged with the main comment. |
+| MergeWithComment<br/>`[[MergeWithComments]]` | N | These properties will be merged with the main comment. |
 
 Most configurations will only ever need to use the single `[Comment]` field, but the mergable fields are there if you have a special edge case.
 
