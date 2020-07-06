@@ -1,9 +1,10 @@
 # Reading Details
 
-The Reading definition derives from the [Activity](./Activity) definition, and includes all of the base class properties.
+The Reading definition derives from the [[Activity]] definition, and includes all of the base class properties.
 
-| PropertyName | Required | Description |
+| 27 Properties | Required | Description |
 |---|---|---|
+| Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times | N | 5 inherited [[Activity]] properties. |
 | Value | N | |
 | ParameterId | Y | |
 | UnitId | Y | |
