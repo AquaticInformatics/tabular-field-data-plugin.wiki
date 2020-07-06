@@ -1,8 +1,8 @@
 # Configuration Details
 
-The Configuration definition derives from the [TimeRangeActivity](./TimeRangeActivity) definition, and includes all of the base class properties.
+The Configuration definition derives from the [[TimeRangeActivity]] definition, and includes all of the base class properties.
 
-| PropertyName | Required | Description |
+| 39 Properties | Required | Description |
 |---|---|---|
 | Id | N | An identification name for this configuration, used in debugging messages when something goes wrong. If omitted, the name of source TOML file or global settings will be used. |
 | Priority | N | Defaults to `Priority = 1`. Configurations are processed in priority order, starting from 1, and incrementing upwards until all configurations have been tried. Configurations with a value of 0 or less and considered disabled. `Priority` values do not need to be unique or consecutive. |
@@ -19,6 +19,7 @@ The Configuration definition derives from the [TimeRangeActivity](./TimeRangeAct
 | CommentLinePrefix | N | If set, and data row which begins with the prefix string will be treated as a comment and the entire data row will be ignored. |
 | [[StrictMode]] | N | Defaults to `StrictMode = true`. Enables or disables some strict configuration validation logic, which will warn you if your configuration makes no sense. |
 | Location | N | If no location is set, then the configuration will not be able to parse data from CSV files uploaded to the main Springboard drop target. Instead, your users will need to open a specific location in Location Details, and then upload the CSV file directly to that selected location. |
+| Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times<br/>StartTime<br/>StartTimes<br/>EndTime<br/>EndTimes | N | 9 inherited [[TimeRangeActivity]] properties. |
 
 A configuration also has these optional sections, to define item-specific properties to be parsed:
 
