@@ -1,9 +1,10 @@
 # DischargeActivity Details
 
-The DischargeActivity definition derives from the [TimeRangeActivity](./TimeRangeActivity) definition, and includes all of the base class properties.
+The DischargeActivity definition derives from the [[TimeRangeActivity]] definition, and includes all of the base class properties.
 
-| PropertyName | Required | Description |
+| 37 Properties | Required | Description |
 |---|---|---|
+| Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times<br/>StartTime<br/>StartTimes<br/>EndTime<br/>EndTimes | N | 9 inherited [[TimeRangeActivity]] properties. |
 | TotalDischarge | Y | |
 | ChannelName | N | |
 | Party | N | |
