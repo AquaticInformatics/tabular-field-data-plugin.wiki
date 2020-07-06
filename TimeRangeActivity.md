@@ -1,9 +1,10 @@
 # TimeRangeActivity Details
 
-The TimeRangeActivity definition derives from the [Activity](./Activity) definition, and includes all of the base class properties.
+The TimeRangeActivity definition derives from the [[Activity]] definition, and includes all of the base class properties.
 
-| PropertyName | Required | Description |
+| 9 Properties | Required | Description |
 |---|---|---|
+| Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times | N | 5 inherited [[Activity]] properties. |
 | [`[StartTime]`](../Timestamp)<br/>[`[[StartTimes]]`](../Timestamp) | N | A list of timestamp definitions, combined into a single starting moment in time. |
 | [`[EndTime]`](../Timestamp)<br/>[`[[EndTimes]]`](../Timestamp) | N | A list of timestamp definitions, combined into a single ending moment in time. |
 
