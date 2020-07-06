@@ -4,7 +4,7 @@ The MeterCalibrationEquation definition describes a calibration line that maps t
 
 The calibration equation is expressed in the form of `velocity = revolutions * slope + intercept`, with an optional range of applicable values for `revolutions`.
 
-| PropertyName | Required | Description |
+| 5 Properties | Required | Description |
 |---|---|---|
 | Slope | Y | The slope of the X/Y line of this calibration. Negative slopes are not allowed. |
 | RangeStart | N | The start of the X range to which this calibration applies. |
