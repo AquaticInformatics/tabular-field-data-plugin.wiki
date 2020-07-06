@@ -8,5 +8,5 @@ The LevelSurvey definition derives from the [[Core]] definition, and includes al
 | OriginReferencePointName | Y | |
 | Party | N | |
 | Method | N | |
-| [`[LevelSurveyMeasurement]`](../LevelSurveyMeasurements)<br/>[`[[LevelSurveyMeasurements]]`](../LevelSurveyMeasurements) | N | A list of level survey measurements. |
+| [`[LevelSurveyMeasurement]`](./LevelSurveyMeasurements)<br/>[`[[LevelSurveyMeasurements]]`](./LevelSurveyMeasurements) | N | A list of level survey measurements. |
 
