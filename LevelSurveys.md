@@ -2,9 +2,9 @@
 
 The LevelSurvey definition derives from the [[Core]] definition, and includes all of the base class properties.
 
-| Properties | Required | Description |
+| 8 Properties | Required | Description |
 |---|---|---|
-| | N | 3 
+| Comment<br/>MergeWithComment<br/>MergeWithComments | N | 3 inherited [[Core]] properties. |
 | OriginReferencePointName | Y | |
 | Party | N | |
 | Method | N | |
