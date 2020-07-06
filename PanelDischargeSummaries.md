@@ -1,10 +1,11 @@
 # PanelDischargeSummaryDetails
 
-The PanelDischargeSummarydefinition derives from the [DischargeActivity](./DischargeActivity) definition, and includes all of the base class properties.
+The PanelDischargeSummarydefinition derives from the [[DischargeActivity]] definition, and includes all of the base class properties.
 
-| PropertyName | Required | Description |
+| 54 Properties | Required | Description |
 |---|---|---|
-| SectionDischarge | Y | |
+| All 37 properties | N | 37 inherited [[DischargeActivity]] properties. |
+| SectionDischarge | N | If omitted, the `TotalDischarge` property value of the [[DischargeActivity]] will be used. |
 | StartPoint | N | If set, must be one of: <br/> - `LeftEdgeOfWater` <br/> - `RightEdgeOfWater` |
 | DischargeMethod | N | If set, must be one of: <br/> - `MidSection` <br/> - `MeanSection` |
 | VelocityAverageValue | N | |
