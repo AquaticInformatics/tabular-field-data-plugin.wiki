@@ -1,9 +1,10 @@
 # LevelSurvey Details
 
-The LevelSurvey definition derives from the [Core](./Core) definition, and includes all of the base class properties.
+The LevelSurvey definition derives from the [[Core]] definition, and includes all of the base class properties.
 
-| PropertyName | Required | Description |
+| Properties | Required | Description |
 |---|---|---|
+| | N | 3 
 | OriginReferencePointName | Y | |
 | Party | N | |
 | Method | N | |
