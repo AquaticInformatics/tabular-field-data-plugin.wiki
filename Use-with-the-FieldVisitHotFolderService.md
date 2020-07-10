@@ -4,6 +4,15 @@ The [Field Visit Hot Folder Service](https://github.com/AquaticInformatics/aquar
 - Connect to your AQTS system and figure out which data is "new"
 - Only upload the new field data to AQTS, avoiding the creation of any duplicate field data.
 
+### Survey123 or GoCanvas users typically need to use the FieldVisitHotFolderService
+
+Both the [Survey123](https://survey123.arcgis.com/) and [GoCanvas](https://www.gocanvas.com/) products offer easy CSV exports of their collected form data. Each of these CSV exports tend to be cummulative.
+
+- The CSV export you receive on Monday may have 20 survey results.
+- The next CSV export you receive on Wednesday will contain the 20 survey result rows you received on Monday, **plus** 5 new surveys collected on Tuesday.
+
+The FieldVisitHotFolderService will automatically realize that there are only 5 new results to upload, and will not accidentally reimport the earlier 20 rows as duplicates.
+
 ### The Tabular CSV plugin can allow you to create many, many visits from a single CSV file.
 
 The Tabular CSV plugin makes it easy to import many rows of data.
