@@ -25,7 +25,7 @@ Most field data items use one of its required fields to decide "should I parse t
 
 | Item | Item parsing is skipped row when this field's value is blank/empty |
 | --- | --- |
-| [[Readings]] | `ParameterId` |
+| [[Readings]] | `Value` (or `Parameter` when [readings with empty values](../Readings#readings-with-empty-values) is enabled. |
 | [[Calibrations]] | `Value` |
 | [[Inspections]] | `InspectionType` |
 | [[LevelSurveys]] | `OriginReferencePointName` |
