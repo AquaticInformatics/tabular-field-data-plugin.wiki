@@ -2,10 +2,10 @@
 
 The Reading definition derives from the [[Activity]] definition, and includes all of the base class properties.
 
-| 27 Properties | Required | Description |
+| 28 Properties | Required | Description |
 |---|---|---|
 | Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times | N | 5 inherited [[Activity]] properties. |
-| Value | N | |
+| Value | Y | Required, unless `AllowEmptyValues` is `'true'`. See [readings with empty values](#readings-with-empty-values) for details. |
 | ParameterId | Y | |
 | UnitId | Y | |
 | ReadingType | N | If set, must be one of these values: <br/> - `RoutineBefore` <br/> - `Routine` <br/> - `RoutineAfter` <br/> - `ResetBefore` <br/> - `ResetAfter` <br/> - `CleaningBefore` <br/> - `CleaningAfter` <br/> - `AfterCalibration` <br/> - `ReferencePrimary` <br/> - `Reference` <br/> - `ExtremeMin` <br/> - `ExtremeMax` |
@@ -27,4 +27,18 @@ The Reading definition derives from the [[Activity]] definition, and includes al
 | MeasurementDetailsHold | N | |
 | MeasurementDetailsTapeCorrection | N | |
 | MeasurementDetailsWaterLevel | N | |
+| AllowEmptyValues | N | When set to the string `'true'`, create a reading with no value when both `ParameterId` and `UnitId` have values. |
 
+### Readings with empty values
+
+The field data framework allows you to import a reading with no value, but only a parameter and unit. This edge case allows you to record "I tried to measure this parameter, but I couldn't for some reason". Maybe the device was broken, or perhaps the measured value was too low to be significant.
+
+To support this scenario set the `AllowEmptyValues` property to the quoted string `'true'`.
+
+```toml
+[Reading]
+ParameterId = 'TA'
+UnitId = 'degC'
+Value = '@Temperature'
+AllowEmptyValues = 'true' # Create a temperature reading, even when the 'Temperature' column is empty
+```
