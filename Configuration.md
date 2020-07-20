@@ -27,12 +27,12 @@ A configuration also has these optional sections, to define item-specific proper
 |---|---|---|
 | [`[Visit]`](./Visit) | N | Visit properties. |
 | [`[ControlCondition]`](./ControlCondition) | N | Control condition properties. |
-| [`[Reading]`](./Readings)<br/>[`[[Readings]]`](../Readings) | N | A list of readings. |
-| [`[Inspection]`](./Inspections)<br/>[`[[Inspections]]`](../Inspections) | N | A list of inspections. |
-| [`[Calibration]`](./Calibrations)<br/>[`[[Calibrations]]`](../Calibrations) | N | A list of calibrations. |
-| [`[AdcpDischarge]`](./AdcpDischarges)<br/>[`[[AdcpDischarges]]`](../AdcpDischarges) | N | A list of ADCP discharges. |
-| [`[PanelDischargeSummary]`](./PanelDischargeSummaries)<br/>[`[[PanelDischargeSummaries]]`](../PanelDischargeSummaries) | N | A list of panel discharge summaries. |
-| [`[LevelSurvey]`](./LevelSurveys)<br/>[`[[LevelSurveys]]`](../LevelSurveys) | N | A list of level surveys. |
+| [`[Reading]`](./Readings)<br/>[`[[Readings]]`](./Readings) | N | A list of readings. |
+| [`[Inspection]`](./Inspections)<br/>[`[[Inspections]]`](./Inspections) | N | A list of inspections. |
+| [`[Calibration]`](./Calibrations)<br/>[`[[Calibrations]]`](./Calibrations) | N | A list of calibrations. |
+| [`[AdcpDischarge]`](./AdcpDischarges)<br/>[`[[AdcpDischarges]]`](./AdcpDischarges) | N | A list of ADCP discharges. |
+| [`[PanelDischargeSummary]`](./PanelDischargeSummaries)<br/>[`[[PanelDischargeSummaries]]`](./PanelDischargeSummaries) | N | A list of panel discharge summaries. |
+| [`[LevelSurvey]`](./LevelSurveys)<br/>[`[[LevelSurveys]]`](./LevelSurveys) | N | A list of level surveys. |
 | [`[Aliases]`](./Aliases) | N | A powerful configuration mechanism to map values from CSV into different values required by AQTS. |
 
 ## General Configuration properties
