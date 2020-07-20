@@ -31,5 +31,5 @@ The DischargeActivity definition derives from the [[TimeRangeActivity]] definiti
 | MeanGageHeightDurationHours | N | |
 | ManuallyCalculatedMeanGageHeight | N | |
 | MeanGageHeightDifferenceDuringVisit | N | |
-| [`[GageHeightMeasurement]`](../GageHeightMeasurements)<br/>[`[[GageHeightMeasurements]]`](../GageHeightMeasurements) | N | A list of gage height measurements for the discharge activity. |
+| [`[GageHeightMeasurement]`](./GageHeightMeasurements)<br/>[`[[GageHeightMeasurements]]`](./GageHeightMeasurements) | N | A list of gage height measurements for the discharge activity. |
 
