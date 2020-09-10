@@ -18,7 +18,7 @@ The Configuration definition derives from the [[TimeRangeActivity]] definition, 
 | NoDataRowsExpected | N | When `true`, all data must come from a `PrefaceRegex` source. |
 | CommentLinePrefix | N | If set, and data row which begins with the prefix string will be treated as a comment and the entire data row will be ignored. |
 | [[StrictMode]] | N | Defaults to `StrictMode = true`. Enables or disables some strict configuration validation logic, which will warn you if your configuration makes no sense. |
-| Location | N | If no location is set, then the configuration will not be able to parse data from CSV files uploaded to the main Springboard drop target. Instead, your users will need to open a specific location in Location Details, and then upload the CSV file directly to that selected location. |
+| [[Location]] | N | This property sets the location identifier of the visit data. See the [[Location]] page for more details on this property.<br/><br/>If no location identifier is set, then the configuration will not be able to parse data from CSV files uploaded to the main Springboard drop target. Instead, your users will need to open a specific location in Location Details, and then upload the CSV file directly to that selected location. |
 | Time<br/>Times<br/>StartTime<br/>StartTimes<br/>EndTime<br/>EndTimes | N | 9 inherited [[TimeRangeActivity]] properties.<br/><br/>The Time/StartTime/EndTime properties will be used for any parsed item times, unless overriden by a specific `[section]`. |
 
 A configuration also has these optional sections, to define item-specific properties to be parsed:
