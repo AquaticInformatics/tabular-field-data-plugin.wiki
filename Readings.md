@@ -11,7 +11,7 @@ The Reading definition derives from the [[Activity]] definition, and includes al
 | ReadingType | N | If set, must be one of these values: <br/> - `RoutineBefore` <br/> - `Routine` <br/> - `RoutineAfter` <br/> - `ResetBefore` <br/> - `ResetAfter` <br/> - `CleaningBefore` <br/> - `CleaningAfter` <br/> - `AfterCalibration` <br/> - `ReferencePrimary` <br/> - `Reference` <br/> - `ExtremeMin` <br/> - `ExtremeMax` |
 | GradeCode | N | |
 | GradeName | N | |
-| Method | N | |
+| Method | N | If set, must be one of the parameter-specific **Method Code** values shown in the **System Config** app's **Methods** tab. If blank/empty, the reading will be imported with the `DefaultNone` method code, which applies to all parameters.<br/><br/>This is the **Method Code** value, not the **Method Name** value. (ie. `HGENCODER`, not `Encoder`) |
 | Publish | N | |
 | ReferencePointName | N | |
 | SensorUniqueId | N | |
