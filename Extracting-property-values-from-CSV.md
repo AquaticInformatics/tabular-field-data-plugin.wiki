@@ -84,7 +84,7 @@ Location = '@Location' # Short form ColumnHeader
 Time = '@Time'         # Short form ColumnHeader
 
 [Reading]
-Value = '@Value'       # Short form ColumnHeader
+Value = '@#3'          # Short form ColumnIndex
 ParameterId = 'TA'     # Short form FixedValue
 UnitId = 'degC'        # Short form FixedValue
 ```
@@ -100,7 +100,7 @@ ColumnHeader = 'Location' # Note there is no leading @ in the long form
 ColumnHeader = 'Time' # Again, no leading @ in the long form.
 
 [Reading.Value]
-ColumnHeader = 'Value' # No leading @ here either.
+ColumnIndex = 3 # The index is a numeric property, not a string. So no quotes nor leading @# characters here either.
 
 [Reading.ParameterId]
 FixedValue = 'TA' # The same string value as the short form
