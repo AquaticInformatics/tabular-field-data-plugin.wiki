@@ -2,7 +2,7 @@
 
 The Activity definition derives from the [[Core]] definition, and includes all of the base class properties.
 
-| 5 Properties | Required | Description |
+| 7 Properties | Required | Description |
 |---|---|---|
 | Comment<br/>MergeWithComment<br/>MergeWithComments | N | 3 inherited [[Core]] properties. |
 | [`[Time]`](./Timestamp)<br/>[`[[Times]]`](./Timestamp)<br/>[`[DateOnly]`](./Timestamp) - v20.3+<br/>[`[TimeOnly]`](./Timestamp) - v20.3+| N | A list of timestamp definitions, combined into a single moment in time. |
