@@ -27,5 +27,9 @@
     13. [[AdcpDischarges]]
     14. [[PanelDischargeSummaries]]
     15. [[MeterCalibrationEquations]]
+    16. [[GageAtZeroFlow]] - 2020.3+
+    17. [[OtherDischarges]] - 2020.3+
+    18. [[VolumetricDischarges]] - 2020.3+
+    19. [[EngineeredStructureDischarges]] - 2020.3+
 5. [[Examples]]
 6. [[Plugin Roadmap]]
