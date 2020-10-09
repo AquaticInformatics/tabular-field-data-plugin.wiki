@@ -18,4 +18,4 @@ The interval for the activity will span from the start to the end.
 
 ## v20.3 adds `StartDateOnly`, `StartTimeOnly`, `EndDateOnly`, and `EndTimeOnly` properties for simpler parsing
 
-Just like their [`DateOnly` and `TimeOnly` counterparts](./Activity/_edit#v203-adds-dateonly-and-timeonly-properties-for-simpler-parsing), you can now parse dates and times from separate CSV columns for your start and end times.
+Just like their [`DateOnly` and `TimeOnly` counterparts](./Activity#v203-adds-dateonly-and-timeonly-properties-for-simpler-parsing), you can now parse dates and times from separate CSV columns for your start and end times.
