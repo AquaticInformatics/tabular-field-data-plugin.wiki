@@ -5,8 +5,8 @@ The TimeRangeActivity definition derives from the [[Activity]] definition, and i
 | 9 Properties | Required | Description |
 |---|---|---|
 | Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times | N | 5 inherited [[Activity]] properties. |
-| [`[StartTime]`](../Timestamp)<br/>[`[[StartTimes]]`](../Timestamp)<br/>[`[StartDateOnly]`](../Timestamp) - v20.3+<br/>[`[StartTimeOnly]`](../Timestamp) - v20.3+ | N | A list of timestamp definitions, combined into a single starting moment in time. |
-| [`[EndTime]`](../Timestamp)<br/>[`[[EndTimes]]`](../Timestamp)<br/>[`[EndDateOnly]`](../Timestamp) - v20.3+<br/>[`[EndTimeOnly]`](../Timestamp) - v20.3+ | N | A list of timestamp definitions, combined into a single ending moment in time. |
+| [`[StartTime]`](./Timestamp)<br/>[`[[StartTimes]]`](./Timestamp)<br/>[`[StartDateOnly]`](./Timestamp) - v20.3+<br/>[`[StartTimeOnly]`](./Timestamp) - v20.3+ | N | A list of timestamp definitions, combined into a single starting moment in time. |
+| [`[EndTime]`](./Timestamp)<br/>[`[[EndTimes]]`](./Timestamp)<br/>[`[EndDateOnly]`](./Timestamp) - v20.3+<br/>[`[EndTimeOnly]`](./Timestamp) - v20.3+ | N | A list of timestamp definitions, combined into a single ending moment in time. |
 
 - The `[StartTime]` and `[[StartTimes]]` properties will be combined into a single start time for the activity.
 - The `[EndTime]` and `[[EndTimes]]` properties will be combined into a single end time for the activity.
@@ -18,4 +18,4 @@ The interval for the activity will span from the start to the end.
 
 ## v20.3 adds `StartDateOnly`, `StartTimeOnly`, `EndDateOnly`, and `EndTimeOnly` properties for simpler parsing
 
-Just like their [`DateOnly` and `TimeOnly` counterparts](../Activity/_edit#v203-adds-dateonly-and-timeonly-properties-for-simpler-parsing), you can now parse dates and times from separate CSV columns for your start and end times.
+Just like their [`DateOnly` and `TimeOnly` counterparts](./Activity/_edit#v203-adds-dateonly-and-timeonly-properties-for-simpler-parsing), you can now parse dates and times from separate CSV columns for your start and end times.
