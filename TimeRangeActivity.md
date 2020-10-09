@@ -8,12 +8,12 @@ The TimeRangeActivity definition derives from the [[Activity]] definition, and i
 | [`[StartTime]`](./Timestamp)<br/>[`[[StartTimes]]`](./Timestamp)<br/>[`[StartDateOnly]`](./Timestamp) - v20.3+<br/>[`[StartTimeOnly]`](./Timestamp) - v20.3+ | N | A list of timestamp definitions, combined into a single starting moment in time. |
 | [`[EndTime]`](./Timestamp)<br/>[`[[EndTimes]]`](./Timestamp)<br/>[`[EndDateOnly]`](./Timestamp) - v20.3+<br/>[`[EndTimeOnly]`](./Timestamp) - v20.3+ | N | A list of timestamp definitions, combined into a single ending moment in time. |
 
-- The `[StartTime]` and `[[StartTimes]]` properties will be combined into a single start time for the activity.
-- The `[EndTime]` and `[[EndTimes]]` properties will be combined into a single end time for the activity.
+- The `[StartTime]`, `[StartTimeOnly]`, `[StartDateOnly]`, and `[[StartTimes]]` properties will be combined into a single start time for the activity.
+- The `[EndTime]`, `[EndTimeOnly]`, `[EndDateOnly]`, and `[[EndTimes]]` properties will be combined into a single end time for the activity.
 
 The interval for the activity will span from the start to the end.
 
-- If no start nor end time is specified, the activity's `[Time]` and `[[Times]]` properties will be used to create an activity that occurs at that single moment in time.
+- If no start nor end time is specified, the activity's `[Time]`, `[TimeOnly]`, `[DateOnly]`, and `[[Times]]` properties will be used to create an activity that occurs at that single moment in time.
 - If no start, end, nor activity time is specified, the visit's start and end times will be used. 
 
 ## v20.3 adds `StartDateOnly`, `StartTimeOnly`, `EndDateOnly`, and `EndTimeOnly` properties for simpler parsing
