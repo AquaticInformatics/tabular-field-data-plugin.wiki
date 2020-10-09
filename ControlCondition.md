@@ -2,9 +2,9 @@
 
 The ControlCondition definition derives from the [[Activity]] definition, and includes all of the base class properties.
 
-| 11 Properties | Required | Description |
+| 13 Properties | Required | Description |
 |---|---|---|
-| Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times | N | 5 inherited [[Activity]] properties. |
+| Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times<br>DateOnly - v20.3+<br>TimeOnly - v20.3+ | N | 7 inherited [[Activity]] properties. |
 | Party | N | |
 | ConditionType | N | An item ID or name from the configurable `Condition` list in the System Config page. |
 | ControlCode | N | An item ID or name from the configurable `Control Type` list in the System Config page. |
