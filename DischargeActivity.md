@@ -2,9 +2,9 @@
 
 The DischargeActivity definition derives from the [[TimeRangeActivity]] definition, and includes all of the base class properties.
 
-| 37 Properties | Required | Description |
+| 43 Properties | Required | Description |
 |---|---|---|
-| Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times<br/>StartTime<br/>StartTimes<br/>EndTime<br/>EndTimes | N | 9 inherited [[TimeRangeActivity]] properties.<br/><br/>For AQTS 2020.2-or-newer, the optional `Time`/`Times` properties can be use specified to set the dicharge `MeasurementTime` value of the activity. |
+| Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times<br/>StartTime<br/>StartTimes<br/>EndTime<br/>EndTimes<br>DateOnly - v20.3+<br>TimeOnly - v20.3+<br>StartDateOnly - v20.3+<br>StartTimeOnly - v20.3+<br>EndDateOnly - v20.3+<br>EndTimeOnly - v20.3+ | N | 15 inherited [[TimeRangeActivity]] properties.<br/><br/>For AQTS 2020.2-or-newer, the optional `Time`/`Times` properties can be use specified to set the dicharge `MeasurementTime` value of the activity. |
 | TotalDischarge | Y | |
 | ChannelName | N | |
 | Party | N | |
