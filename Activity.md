@@ -7,11 +7,11 @@ The Activity definition derives from the [[Core]] definition, and includes all o
 | Comment<br/>MergeWithComment<br/>MergeWithComments | N | 3 inherited [[Core]] properties. |
 | [`[Time]`](../Timestamp)<br/>[`[[Times]]`](../Timestamp)<br/>[`[DateOnly]`](../Timestamp) - v20.3+<br/>[`[TimeOnly]`](../Timestamp) - v20.3+| N | A list of timestamp definitions, combined into a single moment in time. |
 
-The `[Time]` and `[[Times]]` definitions will be used to combine into a single moment in time.
+The `[Time]`, `[TimeOnly]`, `[DateOnly]`, and `[[Times]]` definitions will be used to combine into a single moment in time.
 
 If no time definitions are specified, the start time of the visit will be used as the activity start time.
 
-While a single `Time` definition can often be enough to contain describe a time, some CSV files will store the date in one column and the time in a another column. Using multiple `[[Times]]` sections to combine the time and date is the solution.
+While a single `Time` definition can often be enough to contain describe a time, some CSV files will store the date in one column and the time in a another column. Using multiple `[[Times]]` sections to combine the time and date is a solution.
 
 ```csv
 Location, Date, Time, Value
@@ -40,6 +40,9 @@ UnitId = 'degC'
 ## v20.3 adds `DateOnly` and `TimeOnly` properties for simpler parsing
 
 Version 20.3 of the Tabular CSV plugin added some extra properties to allow you to handle dates and times in separate CSV columns more simply.
+
+- The `TimeOnly` property is a timestamp with a default [`Type` of `TimeOnly`](./Timestamp#merge-behaviour-of-different-type-values).
+- The `DateOnly` property is a timestamp with a default [`Type` of `DateOnly`](./Timestamp#merge-behaviour-of-different-type-values).
 
 The previous 16-line configuration example is still supported, but now you can just use the shorthand syntax for a simpler 8-line configuration.
 
