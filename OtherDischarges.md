@@ -1,5 +1,7 @@
 # OtherDischarge Details
 
+v20.3+ adds TabularCSV support for "other" discharge activities, where typically only a discharge value is known.
+
 The OtherDischarge definition derives from the [[DischargeActivity]] definition, and includes all of the base class properties.
 
 | 45 Properties | Required | Description |
