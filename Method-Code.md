@@ -1,6 +1,6 @@
 # Method codes
 
-Many supported activities (like [[Readings]], [[Calibrations]], [[LevelSurveys]], and [[OtherDischarges]]) have an optional `Method` property.
+Many supported activities (like [[Readings]], [[Calibrations]], and [[OtherDischarges]]) have an optional `Method` property.
 
 When set, the `Method` value must be one of the parameter-specific **Method Code** values shown in the **System Config** app's **Methods** tab.
 
