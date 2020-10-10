@@ -1,5 +1,7 @@
 # VolumetricDischarge Details
 
+v20.3+ adds TabularCSV support for volumetric discharge activities.
+
 The VolumetricDischarge definition derives from the [[DischargeActivity]] definition, and includes all of the base class properties.
 
 | 49 Properties | Required | Description |
