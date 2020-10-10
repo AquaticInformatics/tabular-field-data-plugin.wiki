@@ -33,4 +33,8 @@ Most field data items use one of its required fields to decide "should I parse t
 | [[GageHeightMeasurements]] | `Value` |
 | [[AdcpDischarges]] | `TotalDischarge` |
 | [[PanelDischargeSummaries]] | `TotalDischarge` |
+| [[OtherDischarges]] | `TotalDischarge` |
+| [[VolumetricDischarges]] | `TotalDischarge` |
+| [[EngineeredStructureDischarges]] | `TotalDischarge` |
 | [[MeterCalibrationEquations]] | `Slope` |
+| [[GageAtZeroFlow]] | `UnitId` plus either `GageHeight` or both `Stage` and `WaterDepth` |
