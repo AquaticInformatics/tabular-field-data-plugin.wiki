@@ -10,7 +10,7 @@ The Calibration definition derives from the [[Activity]] definition, and include
 | UnitId | Y | |
 | Party | N | |
 | CalibrationType | N | If set, must be one of: <br/> - `PreCalibration` <br/> - `Calibration` <br/> - `PostCalibration` <br/> - `CheckbarAsFound` <br/> - `CheckbarAsChanged` |
-| Method | N | |
+| Method | N | If set, must be one of the parameter-specific [[Method Code]] values shown in the **System Config** app's **Methods** tab. If blank/empty, the calibration will be imported with the `DefaultNone` method code, which applies to all parameters.<br/><br/>This is the **Method Code** value, not the **Method Name** value. (ie. `HGENCODER`, not `Encoder`) |
 | Publish | N | |
 | SensorUniqueId | N | |
 | SubLocation | N | |
