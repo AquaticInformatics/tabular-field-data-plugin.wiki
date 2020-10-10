@@ -13,10 +13,10 @@ The Reading definition derives from the [[Activity]] definition, and includes al
 | GradeName | N | |
 | Method | N | If set, must be one of the parameter-specific [[Method Code]] values shown in the **System Config** app's **Methods** tab. If blank/empty, the reading will be imported with the `DefaultNone` method code, which applies to all parameters.<br/><br/>This is the **Method Code** value, not the **Method Name** value. (ie. `HGENCODER`, not `Encoder`) |
 | Publish | N | |
-| ReferencePointName | N | |
+| ReferencePointName | N | If set, the named reference point must already be defined for this location, or the visit will not be imported.<br/><br/>Only one of the `ReferencePointName` or `UseLocationDatumAsReference` properties can be set for any reading. |
 | SensorUniqueId | N | |
 | SubLocation | N | |
-| UseLocationDatumAsReference | N | |
+| UseLocationDatumAsReference | N | Can be set to `true` if the reading is relative to the location's local assumed datum.<br/><br/>Only one of the `ReferencePointName` or `UseLocationDatumAsReference` properties can be set for any reading. |
 | Uncertainty | N | |
 | MeasurementDeviceManufacturer | N | |
 | MeasurementDeviceModel | N | |
