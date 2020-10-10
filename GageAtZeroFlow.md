@@ -1,6 +1,6 @@
 # GageAtZeroFlow Details
 
-v20.3+ adds support for gage height at zero flow activities.
+v20.3+ adds TabularCSV support for gage height at zero flow activities.
 
 The GageAtZeroFlow definition derives from the [[Activity]] definition, and includes all of the base class properties.
 
