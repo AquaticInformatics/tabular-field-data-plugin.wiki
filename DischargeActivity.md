@@ -27,7 +27,7 @@ The DischargeActivity definition derives from the [[TimeRangeActivity]] definiti
 | UncertaintyType | N | If set, must be one of: <br/> - `None` <br/> - `Quantitative` <br/> - `Qualitative` |
 | QualityAssuranceComments | N | |
 | QuantitativeUncertainty | N | |
-| QualitativeUncertainty | N | |
+| QualitativeUncertainty | N | If set, must be one of: <br/> - `Unspecified` <br/> - `Excellent` <br/> - `Good` <br/> - `Fair` <br/> - `Poor` |
 | MeanGageHeightDurationHours | N | |
 | ManuallyCalculatedMeanGageHeight | N | |
 | MeanGageHeightDifferenceDuringVisit | N | |
