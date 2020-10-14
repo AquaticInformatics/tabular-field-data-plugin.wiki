@@ -19,6 +19,6 @@ The PanelDischargeSummarydefinition derives from the [[DischargeActivity]] defin
 | MeterCalibrationConfiguration | N | |
 | MeterCalibrationFirmwareVersion | N | |
 | MeterCalibrationSoftwareVersion | N | |
-| MeterType | N | |
+| MeterType | N | If set, must be one of: <br/> - `Unspecified` <br/> - `SidewaysLookingAdvm` <br/> - `UpwardLookingAdvm` <br/> - `Estimated` <br/> - `Adcp` <br/> - `Adv` <br/> - `ElectromagneticVelocityMeter` <br/> - `IceVaneMeter` <br/> - `PolymerCupAaMeter` <br/> - `PolymerCupPygmyMeter` <br/> - `OpticalCurrent` <br/> - `HorizontalShaft` <br/> - `PriceAa` <br/> - `Pygmy` <br/> - `Radar` <br/> - `TimeOfTravel` <br/> - `Nwis48TransferredVelocity` <br/> - `UltrasonicMeter` |
 | [`[MeterCalibrationEquation]`](./MeterCalibrationEquations)<br/>[`[[MeterCalibrationEquations]]`](./MeterCalibrationEquations) | N | A list of meter calibration equations. |
 
