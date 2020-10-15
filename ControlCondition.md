@@ -6,8 +6,8 @@ The ControlCondition definition derives from the [[Activity]] definition, and in
 |---|---|---|
 | Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times<br>DateOnly - v20.3+<br>TimeOnly - v20.3+ | N | 7 inherited [[Activity]] properties. |
 | Party | N | |
-| ConditionType | N | An item ID or name from the configurable `Condition` list in the System Config page. |
-| ControlCode | N | An item ID or name from the configurable `Control Type` list in the System Config page. |
+| ConditionType | N | An item ID or name from the [configurable `Condition` list](./Configurable-Picklists) in the System Config page. |
+| ControlCode | N | An item ID or name from the [configurable `Control Type` list](./Configurable-Picklists) in the System Config page. |
 | ControlCleanedType | N | If set, must be one of these values: <br/> - `Unspecified` <br/> - `ControlCleaned` <br/> - `ControlNotCleaned` |
 | DistanceToGage | N | Optional distance to the gage. |
 | UnitId | N | Unit of the `DistanceToGage` value. |
