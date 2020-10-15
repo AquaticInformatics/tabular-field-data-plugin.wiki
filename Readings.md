@@ -21,7 +21,7 @@ The Reading definition derives from the [[Activity]] definition, and includes al
 | MeasurementDeviceManufacturer | N | |
 | MeasurementDeviceModel | N | |
 | MeasurementDeviceSerialNumber | N | |
-| ReadingQualifiers | N | An item ID or name from the configurable `Reading Qualifier Type` list in the System Config page. <br/><br/>**Note**: Reading qualifiers are a different list of values than the list of time-series qualifiers. |
+| ReadingQualifiers | N | An item ID or name from the [configurable `Reading Qualifier Type` list](./Configurable-Picklists) in the System Config page. <br/><br/>**Note**: Reading qualifiers are a different list of values than the list of time-series qualifiers. |
 | ReadingQualifierSeparators | N | If your `ReadingQualifiers` column can specify a list of  qualifiers, you will need to specify the characters used to separate items in the list. See the [readings with grades and qualifiers example](https://aquaticinformatics.github.io/tabular-field-data-plugin/test-drive/?example=ReadingsWithGrades) to see this feature in action. |
 | MeasurementDetailsCut | N | |
 | MeasurementDetailsHold | N | |
