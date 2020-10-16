@@ -60,6 +60,21 @@ Value = '@The Temperature'
 ParameterId = 'TA'
 UnitId = 'degC'
 ```
+
+## v20.3 adds `TimeOnly` and `DateOnly` shortcuts for even smaller configs!
+
+The 20.3.x version of the Tabular CSV plugin has added **TimeOnly** and **DateOnly** properties to handle this common scenario, and that will make your configuration even smaller. This will work with 20.3-onwards:
+
+```toml
+Location = '@The Location'
+TimeOnly = '@The Time' # Just pull the time from this column
+DateOnly = '@The Date' # Just pull the date from this column
+
+[Reading]
+Value = '@The Temperature'
+ParameterId = 'TA'
+UnitId = 'degC'
+```
 ## What does the default date-time parsing support?
 
 By default, without specifying any properties aside from the source of time data (ie. usually the CSV column holding the date and time text), the plugin will assume that dates and times are in the same UTC offset as the location owning the field data, in the configuration's `LocaleName`.
