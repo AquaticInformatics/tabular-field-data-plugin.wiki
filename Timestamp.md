@@ -1,3 +1,9 @@
+# `yyyy` and `MMM`, what are all these patterns?
+
+Surprisingly, you may never need to enter an explicit date or time pattern. Most of the time, with a bit of guidance from you, Tabular will be able to automatically parse the time and date text without needing a specific format. This is the recommended method to try first (be lazy, you deserve it!)
+
+And if you find that the timestamps of your data are wrong, you can always override the automatic behaviour with an explicit list of timestamp formats.
+
 # Timestamp Details
 
 The Timestamp definition is common to most field data items, since most measured values occur in context to some point in time (or a range of times).
