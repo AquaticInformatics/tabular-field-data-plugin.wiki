@@ -22,6 +22,8 @@ Locales can be *neutral* like `LocaleName = 'es'` for all Spanish languages, or 
 
 ## `EncodingName` - How to interpret international text and get rid of those weird � thingys
 
+Version 20.3+ of the TabularCSV plugin adds support for the `EncodingName` configuration property.
+
 The `EncodingName` property defaults to `utf-8` and tells the plugin how to convert the bytes of CSV data into text.
 
 Different encodings will treat text characters differently. For example, the temperature degree symbol `°` is encoded as two bytes in UTF-8 (`\xC2` and `\xB0`), but only takes a single byte (`\xB0`) in ANSI encodings.
