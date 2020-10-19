@@ -20,7 +20,22 @@ The `Language tag` column of [this table](https://docs.microsoft.com/en-us/opens
 
 Locales can be *neutral* like `LocaleName = 'es'` for all Spanish languages, or *regional* like `LocaleName = 'es-ES'` for Spain and `LocaleName = 'es-MX'` for Mexico.
 
-## `EncodingName` - How to interpret international text
+## `EncodingName` - How to interpret international text and get rid of those weird � thingys
 
+The `EncodingName` property defaults to `utf-8` and tells the plugin how to convert the bytes of CSV data into text.
 
+Different encodings will treat text characters differently. For example, the temperature degree symbol `°` is encoded as two bytes in UTF-8 (`\xC2` and `\xB0`), but only takes a single byte (`\xB0`) in ANSI encodings.
 
+If you are seeing black diamond question mark � characters when preloading your CSV data in the [Test Drive page](https://aquaticinformatics.github.io/tabular-field-data-plugin/test-drive), then your CSV data is not UTF-8 compliant, and you'll need to tell the plugin which encoding to use by setting the `EncodingName` property.
+
+After UTF-8, the ANSI encoding is most likely, which is formally named `Windows-1252`.
+
+```toml
+EncodingName = 'Windows-1252' # Select the ANSI code page
+```
+
+The encoding name is case-insensitive, and you can also just specify the code page number inside the string.
+
+So `EncodingName = 'Windows-1252'` and `EncodingName = 'windows-1252'` and `EncodingName = '-1252'` are all equivalent ways to specify the ANSI code page encoding.
+
+A full list of .NET encoding names and code pages can be found on [this page](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding.getencodings?view=netcore-3.1).
