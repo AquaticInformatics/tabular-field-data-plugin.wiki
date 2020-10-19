@@ -14,7 +14,7 @@ By default, the Tabular plugin does most of its date & time parsing quite automa
 
 | PropertyName | Required | Description |
 |---|---|---|
-| Formats | N | An array of date time format pattern strings. When empty, the plugin will attempt to parse the timestamp using the configurations's `LocaleName` property. This is usually the best choice, since it accepts the widest possible set of formats without allowing accidental month/day ambiguity.<br/><br/> Any .NET custom date and time [format specifier](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings) is supported. |
+| Formats | N | An array of date time format pattern strings. When empty, the plugin will attempt to parse the timestamp using the configurations's [`LocaleName`](./Locales-and-Encodings) property. This is usually the best choice, since it accepts the widest possible set of formats without allowing accidental month/day ambiguity.<br/><br/> Any .NET custom date and time [format specifier](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings) is supported. |
 | Type | N | Defaults to `DateTimeOnly`. Must be one of: <br/> - `DateOnly` <br/> - `TimeOnly` <br/> - `DateTimeOnly` <br/> - `DateTimeOffset` <br/> - `DateAndSurvey123Offset` <br/><br/>See the [Merge behaviour](#merge-behaviour-of-different-type-values) section for details. |
 | UtcOffset | N | A UTC offset in one of these forms: <br/> - `+H` <br/> - `-H` <br/> - `+H:mm` <br/> - `-H:mm` <br/><br/> When not set, the UTC offset of the location owning the visit will be used. |
 
