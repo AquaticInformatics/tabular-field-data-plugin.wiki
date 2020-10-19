@@ -83,7 +83,7 @@ UnitId = 'degC'
 ```
 ## What does the default date-time parsing support?
 
-By default, without specifying any properties aside from the source of time data (ie. usually the CSV column holding the date and time text), the plugin will assume that dates and times are in the same UTC offset as the location owning the field data, in the configuration's `LocaleName`.
+By default, without specifying any properties aside from the source of time data (ie. usually the CSV column holding the date and time text), the plugin will assume that dates and times are in the same UTC offset as the location owning the field data, in the configuration's [`LocaleName`](./Locales-and-Encodings).
 
 The general pattern accepted is "_\<Date\>_ _\<Time\>_", where:
 - _\<Date\>_ is a locale-specific date component.
@@ -95,7 +95,7 @@ This is usually what you want, but you can always override the default behaviour
 
 If you use the default behaviour (ie. if no `Formats` are explicitly specified) and the configuration `LocaleName` is also at its default value of `en-US`, then the following date and time text will be parsed by the Tabular plugin:
 
-| Text | Parsed timestamp | Notes |
+| Text | Parsed ISO 8601 timestamp | Notes |
 |---|---|---|
 | `2020-04-01 13:45:56.123` | `2020-04-01T13:45:56.1230000` | This examples shows millisecond accuracy. |
 | `Apr/1/2020 1:45 pm` | `2020-04-01T13:45:00.0000000` | This example uses AP/PM designators in the time component. |
@@ -108,7 +108,7 @@ If you use the default behaviour (ie. if no `Formats` are explicitly specified) 
 
 As you can see, the default method already handles a wide variety of differences in formats, full month names, abbreviated months names, upper and lowercase names, and separators between date components.
 
-If you set the configuration to a different `LocaleName` like `es-ES` for Spanish, then `Lunes Junio 22 2020 17:05` would be parsed correctly as `2020-06-22T17:05:00.0000000`.
+If you set the configuration to a different [`LocaleName`](./Locales-and-Encodings) like `es-ES` for Spanish, then `Lunes Junio 22 2020 17:05` would be parsed correctly as `2020-06-22T17:05:00.0000000`.
 
 ## Merge behaviour of different `Type` values
 
