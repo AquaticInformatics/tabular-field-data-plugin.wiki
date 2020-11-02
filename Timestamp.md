@@ -22,6 +22,8 @@ Accurately parsing timestamps can be a tricky thing, and the Tabular plugin prov
 
 ## When would I use multiple `[[Times]]` column definitions instead of a single `Time` definition?
 
+**Note:** Using multiple `[[Times]]` sections is only needed for versions of the plugin before v20.3. Newer versions of the plugin support [`DateOnly` and `TimeOnly` properties](./#v203-adds-timeonly-and-dateonly-shortcuts-for-even-smaller-configs) to more-easily handle when dates and times are split across multiple columns.
+
 Use a single `Time` definition when your timestamp contains both date and time information in a single source. Hopefully this is the case for most data, since that means a simpler configuration (simpler is always better!).
 
 But you will need to use multiple `[[Times]]` sections if your date and time information is split across multiple CSV columns.
