@@ -20,7 +20,39 @@ By default, the Tabular plugin does most of its date & time parsing quite automa
 
 Accurately parsing timestamps can be a tricky thing, and the Tabular plugin provides extremely fine control over how your date & time values are extracted from your CSV data.
 
+## Timestamp properties have a useful short-form syntax too.
+
+Timestamp support an extended [short-form syntax](./Extracting-property-values-from-CSV#long-form-vs-short-form-syntax) which allows you to specify any the relevant components in a single string separated by pipe `|` characters.
+
+| Component | Default | Example |
+|---|---|---|
+| Column info | None. Some column info is required. | `Time = '@TheTime' # Use default type, format, and UTC-offset` |
+| Type | `DateTimeOnly` for **Time**, **StartTime**, and **EndTime** properties.<br/>`TimeOnly` for **TimeOnly**, **StartTimeOnly**, **EndTimeOnly**<br/>`DateOnly` for **DateOnly**, **StartDateOnly**, **EndDateOnly** | `Time = '@TheTime \| DateTimeOffset' # The column contains unambiguous timestamps` |
+| Format | [Automatic](#what-does-the-default-date-time-parsing-support), using the [LocaleName](./Locales-and-Encodings#localename---how-to-intepret-dates-times-and-numbers) | `Time = '@TheTime \| yyyy-dd-MM HH:mm' # year-day-month? You monster!` |
+| Utc offset | The target location's UTC offset. | `Time = '@TheTime \| UTC+12:00' # Always use New Zealand standard time.`<br/>The UTC offset needs to start with "UTC", and then can be followed with an hour or hour-and-minute offset. |
+
+You can combine multiple components in single string, to keep your configuration as brief as possible.
+
+```toml
+Location = '@The Location'
+Time = '@The Weird Time | DateTimeOffset | HH-yyyy-MM/dd/mm | UTC+05:45' # Hour, year, month, day, minute, Nepal Standard Time
+
+[Reading]
+Value = '@The Temperature'
+ParameterId = 'TA'
+UnitId = 'degC'
+```
+
+Will parse this craziness:
+```csv
+The Location, The Weird Time, The Temperature
+LOC1, 12-2020-06/12/35, 20.5
+LOC2, 15-1988-02/08/00, -3.5
+```
+
 ## When would I use multiple `[[Times]]` column definitions instead of a single `Time` definition?
+
+Pretty much never.. Not since v20.3 added the convenient **TimeOnly** and **DateOnly** properties.
 
 **Note:** Using multiple `[[Times]]` sections is only needed for versions of the plugin before v20.3. Newer versions of the plugin support [`DateOnly` and `TimeOnly` properties](#v203-adds-timeonly-and-dateonly-shortcuts-for-even-smaller-configs) to more-easily handle when dates and times are split across multiple columns.
 
@@ -83,6 +115,9 @@ Value = '@The Temperature'
 ParameterId = 'TA'
 UnitId = 'degC'
 ```
+
+The same is true for start/end time-ranges. There are **StartTimeOnly**, **StartDateOnly**, **EndTimeOnly**, and **EndDateOnly** properties to help you quickly parse CSVs with start and end timestamps split into four columns.
+
 ## What does the default date-time parsing support?
 
 By default, without specifying any properties aside from the source of time data (ie. usually the CSV column holding the date and time text), the plugin will assume that dates and times are in the same UTC offset as the location owning the field data, in the configuration's [`LocaleName`](./Locales-and-Encodings).
