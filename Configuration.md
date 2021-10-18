@@ -48,4 +48,4 @@ A configuration also has these optional sections, to define item-specific proper
 
 ## Use the Preface area to quickly skip parsing of CSV files that don't match your configuration.
 
-If your CSV data data has a preface area (a short number of lines which preceed any header or data rows), then it ise recommended that you set one of the preface-related properties to assert what your data file looks like, so that the plugin can quickly validation those assumptions without trying to process and parse every data row.
+If your CSV data data has a preface area (a short number of lines which preceed any header or data rows), then it is recommended that you set one of the preface-related properties to assert what your data file looks like, so that the plugin can quickly validate those assumptions without trying to process and parse every data row.
