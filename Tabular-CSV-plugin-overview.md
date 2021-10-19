@@ -8,11 +8,12 @@ A configuration is a text file using the [[TOML Syntax]] to include instructions
 
 ## Areas of a CSV file
 
-The Tabular plugin considers each CSV file to have 3 areas:
+The Tabular plugin considers each CSV file to have 4 areas:
 
 - **Preface** (an optional area, a set of text lines, from which data can be extracted)
 - **Header** (an optional area, usually a single line, with one header column for every data column)
 - **DataRows** (the area of repeating data. Each line is parsed indepedently of other data row lines)
+- **Footer** (an optional area, supported from v20.3.16+, which marks the end of data rows. Once the footer is encountered, parsing will stop)
 
 Here is sample temperature CSV file, with a 3 line preface, one header row, and two data rows
 
