@@ -2,9 +2,9 @@
 
 The PanelDischargeSummarydefinition derives from the [[DischargeActivity]] definition, and includes all of the base class properties.
 
-| 60 Properties | Required | Description |
+| 62 Properties | Required | Description |
 |---|---|---|
-| All 43 properties | N | 43 inherited [[DischargeActivity]] properties. |
+| All 45 properties | N | 45 inherited [[DischargeActivity]] properties. |
 | SectionDischarge | N | If omitted, the `TotalDischarge` property value of the [[DischargeActivity]] will be used. |
 | StartPoint | N | If set, must be one of: <br/> - `LeftEdgeOfWater` <br/> - `RightEdgeOfWater` |
 | DischargeMethod | N | If set, must be one of: <br/> - `MidSection` <br/> - `MeanSection` |
