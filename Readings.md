@@ -6,6 +6,7 @@ The Reading definition derives from the [[Activity]] definition, and includes al
 |---|---|---|
 | Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times<br>DateOnly - v20.3+<br>TimeOnly - v20.3+ | N | 7 inherited [[Activity]] properties. |
 | Value | Y | Required, unless `AllowEmptyValues` is `'true'`. See [readings with empty values](#readings-with-empty-values) for details. |
+| AdjustmentAmount - v21.3+ | N | If omitted, the imported reading's value will just be the `Value` property.<br/><br/>Staring with v21.3 of the plugin: If `AdjustmentAmount` property is set, the `Value` property becomes the reading's "observed value" and reading's value becomes the addition of the observed value and the adjustment amount. |
 | ParameterId | Y | |
 | UnitId | Y | |
 | ReadingType | N | If set, must be one of these values: <br/> - `RoutineBefore` <br/> - `Routine` <br/> - `RoutineAfter` <br/> - `ResetBefore` <br/> - `ResetAfter` <br/> - `CleaningBefore` <br/> - `CleaningAfter` <br/> - `AfterCalibration` <br/> - `ReferencePrimary` <br/> - `Reference` <br/> - `ExtremeMin` <br/> - `ExtremeMax` |
