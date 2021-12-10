@@ -13,9 +13,9 @@ The PanelDischargeSummarydefinition derives from the [[DischargeActivity]] defin
 | DeploymentMethod | N | If set, must be one of: <br/> - `Unspecified` <br/> - `Wading` <br/> - `BridgeUpstreamSide` <br/> - `BridgeDownstreamSide` <br/> - `Cableway` <br/> - `Ice` <br/> - `MannedMovingBoat` <br/> - `StationaryBoat` <br/> - `RemoteControlledBoat` <br/> - `Other` <br/> - `Boat` <br/> - `BridgeCrane` |
 | NumberOfVerticals | N | Supported by AQTS 2020.2-or-newer. |
 | MeterSuspension | N | If set, must be one of: <br/> - `Unspecified` <br/> - `TopSettingWadingRod` <br/> - `RoundRod` <br/> - `PackReel` <br/> - `AReel` <br/> - `BReel` <br/> - `EReel` <br/> - `Handline` <br/> - `RigidBoatMount` <br/> - `TetheredBoat` <br/> - `IceSurfaceMount` |
-| MeterCalibrationManufacturer | N | |
-| MeterCalibrationModel | N | |
-| MeterCalibrationSerialNumber | N | |
+| MeterCalibrationSerialNumber | N* | If set, all three properties must be set to non-empty strings: <br/> - `MeterCalibrationSerialNumber` <br/> - `MeterCalibrationModel` <br/> - `MeterCalibrationManufacturer` <br/><br/>Otherwise, none of the three properties should be set. |
+| MeterCalibrationModel | N* | If set, all three properties must be set to non-empty strings: <br/> - `MeterCalibrationSerialNumber` <br/> - `MeterCalibrationModel` <br/> - `MeterCalibrationManufacturer` <br/><br/>Otherwise, none of the three properties should be set. |
+| MeterCalibrationManufacturer | N* | If set, all three properties must be set to non-empty strings: <br/> - `MeterCalibrationSerialNumber` <br/> - `MeterCalibrationModel` <br/> - `MeterCalibrationManufacturer` <br/><br/>Otherwise, none of the three properties should be set. |
 | MeterCalibrationConfiguration | N | |
 | MeterCalibrationFirmwareVersion | N | |
 | MeterCalibrationSoftwareVersion | N | |
