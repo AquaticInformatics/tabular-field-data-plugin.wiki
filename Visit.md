@@ -16,4 +16,4 @@ The Visit definition derives from the [[TimeRangeActivity]] definition, and incl
 | CompletedBiologicalSample | N | |
 | CompletedSedimentSample | N | |
 | CompletedWaterQualitySample | N | |
-
+| CompletedWaterQualityCrossSection - v21.4+ | N | |
