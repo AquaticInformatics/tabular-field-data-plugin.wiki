@@ -2,7 +2,7 @@
 
 The DischargeActivity definition derives from the [[TimeRangeActivity]] definition, and includes all of the base class properties.
 
-| 45 Properties | Required | Description |
+| 46 Properties | Required | Description |
 |---|---|---|
 | Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times<br/>StartTime<br/>StartTimes<br/>EndTime<br/>EndTimes<br>DateOnly - v20.3+<br>TimeOnly - v20.3+<br>StartDateOnly - v20.3+<br>StartTimeOnly - v20.3+<br>EndDateOnly - v20.3+<br>EndTimeOnly - v20.3+ | N | 15 inherited [[TimeRangeActivity]] properties.<br/><br/>For AQTS 2020.2-or-newer, the optional `Time`/`Times` properties can be use specified to set the dicharge `MeasurementTime` value of the activity. |
 | TotalDischarge | Y | |
@@ -33,5 +33,6 @@ The DischargeActivity definition derives from the [[TimeRangeActivity]] definiti
 | MeanGageHeightDifferenceDuringVisit | N | |
 | GageHeightComments - v21.3+ | N | |
 | GageHeightAdjustmentAmount - v21.3+ | N | |
+| GageHeightReferencePointName - v21.4.1 | N | If set, the named reference point must already be defined for this location. If not set, the gage height measurement is assumed to be the local assumed datum for the location. |
 | [`[GageHeightMeasurement]`](./GageHeightMeasurements)<br/>[`[[GageHeightMeasurements]]`](./GageHeightMeasurements) | N | A list of gage height measurements for the discharge activity. |
 
