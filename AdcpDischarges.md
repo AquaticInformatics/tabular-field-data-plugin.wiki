@@ -2,9 +2,9 @@
 
 The AdcpDischarge definition derives from the [[DischargeActivity]] definition, and includes all of the base class properties.
 
-| 64 Properties | Required | Description |
+| 65 Properties | Required | Description |
 |---|---|---|
-| All 45 properties | N | 45 inherited [[DischargeActivity]] properties. |
+| All 46 properties | N | 46 inherited [[DischargeActivity]] properties. |
 | SectionDischarge | N | If omitted, the `TotalDischarge` property value of the [[DischargeActivity]] will be used. |
 | DeviceType | N | |
 | DeploymentMethod | N | If set, must be one of: <br/> - `Unspecified` <br/> - `Wading` <br/> - `BridgeUpstreamSide` <br/> - `BridgeDownstreamSide` <br/> - `Cableway` <br/> - `MannedMovingBoat` <br/> - `RemoteControlledBoat` |
