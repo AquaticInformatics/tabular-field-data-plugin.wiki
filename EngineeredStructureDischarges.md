@@ -4,9 +4,9 @@ v20.3+ adds TabularCSV support for volumetric discharge activities.
 
 The EngineeredStructureDischarge definition derives from the [[DischargeActivity]] definition, and includes all of the base class properties.
 
-| 51 Properties | Required | Description |
+| 52 Properties | Required | Description |
 |---|---|---|
-| All 45 properties | N | 45 inherited [[DischargeActivity]] properties. |
+| All 46 properties | N | 46 inherited [[DischargeActivity]] properties. |
 | SectionDischarge | N | If omitted, the `TotalDischarge` property value of the [[DischargeActivity]] will be used. |
 | StructureType | N | If set, must be one of these values: <br/> - `Unknown` (default value)<br/> - `Flume` <br/> - `Weir` <br/> - `Other` |
 | StructureEquation | N | The equation used to model the structure's discharge. |
