@@ -4,8 +4,8 @@ v20.3+ adds TabularCSV support for "other" discharge activities, where typically
 
 The OtherDischarge definition derives from the [[DischargeActivity]] definition, and includes all of the base class properties.
 
-| 47 Properties | Required | Description |
+| 48 Properties | Required | Description |
 |---|---|---|
-| All 45 properties | N | 45 inherited [[DischargeActivity]] properties. |
+| All 46 properties | N | 46 inherited [[DischargeActivity]] properties. |
 | SectionDischarge | N | If omitted, the `TotalDischarge` property value of the [[DischargeActivity]] will be used. |
 | MonitoringMethod | N | The `QR` [[method code]] for the discharge measurement. |
