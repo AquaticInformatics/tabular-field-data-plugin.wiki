@@ -2,6 +2,14 @@
 
 The DischargeActivity definition derives from the [[TimeRangeActivity]] definition, and includes all of the base class properties.
 
+The DischargeActivty definition is an "abstract class", sharing its 46 properties with the 5 "concrete classes" of discharge activities. Your TOML configuration will never contain a `[DischargeActivity]` section. Instead, your TOML configuration will contain one or more of the 5 specific discharge activitity sections:
+
+- [`[AdcpDischarge]`](./AdcpDischarges) or [`[[AdcpDischarges]]`](./AdcpDischarges)
+- [`[PanelDischargeSummary]`](./PanelDischargeSummaries) or [`[[PanelDischargeSummaries]]`](./PanelDischargeSummaries)
+- [`[OtherDischarge]`](./OtherDischarges) or [`[[OtherDischarges]]`](./OtherDischarges)
+- [`[VolumetricDischarge]`](./VolumetricDischarges) or [`[[VolumetricDischarges]]`](./VolumetricDischarges)
+- [`[EngineeredStructureDischarge]`](./EngineeredStructureDischarges) or [`[[EngineeredStructureDischarges]]`](./EngineeredStructureDischarges)
+
 | 46 Properties | Required | Description |
 |---|---|---|
 | Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times<br/>StartTime<br/>StartTimes<br/>EndTime<br/>EndTimes<br>DateOnly - v20.3+<br>TimeOnly - v20.3+<br>StartDateOnly - v20.3+<br>StartTimeOnly - v20.3+<br>EndDateOnly - v20.3+<br>EndTimeOnly - v20.3+ | N | 15 inherited [[TimeRangeActivity]] properties.<br/><br/>For AQTS 2020.2-or-newer, the optional `Time`/`Times` properties can be use specified to set the dicharge `MeasurementTime` value of the activity. |
