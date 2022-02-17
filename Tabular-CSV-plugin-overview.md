@@ -6,6 +6,13 @@ The plugin uses a "[[Configuration]]" to describe how to parse its CSV data.
 
 A configuration is a text file using the [[TOML Syntax]] to include instructions on where to find data fields in the CSV file.
 
+## Want to import a big field visit CSV with many rows for many locations?
+
+It's important to understand when you should [[Use with the FieldVisitHotFolderService]] to avoid running out of disk space on your AQTS app server.
+
+- If your CSV file has under a hundred data rows, you're probably fine using the TabularCSV plugin directly on the app server.
+- When your CSV grows larger than that, you should probably use the TabularCSV plugin with the FieldVisitHotFolderService to keep your storage utilization sane.
+
 ## Areas of a CSV file
 
 The Tabular plugin considers each CSV file to have 4 areas:
