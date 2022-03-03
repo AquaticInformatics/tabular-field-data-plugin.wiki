@@ -102,7 +102,7 @@ We'll need to ingore that line of equals, and the line after it, to make the TOM
 
 ```toml
 HeaderRowCount = 4 # Two lines of columns followed by two lines of cruft
-IgnoredTrailingingHeaderRowCount = 2 # This ignores the === and the blank line that follows
+IgnoredTrailingHeaderRows = 2 # This ignores the === and the blank line that follows
 Location = '@Location'
 Time = '@Start Time'
 
