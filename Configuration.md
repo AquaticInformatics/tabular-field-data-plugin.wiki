@@ -15,7 +15,9 @@ The Configuration definition derives from the [[TimeRangeActivity]] definition, 
 | PrefaceMustContain | N | When set, at least one of the preface lines must contain the given text string. If no preface lines match, then no data rows will be processed. |
 | PrefaceMustMatchRegex | N | This is an alternate to the simpler `PrefaceMustContain` property. When set, the entire set of preface lines is matched against the regular expression. If no match is found, then no data rows will be processed. |
 | MaximumPrefaceLines | N | Defaults to `MaximumPrefaceLines = 50`. When a preface is configured, stop processing if the number of preface lines exceeds this value. Use `MaximumPrefaceLines = 0` to disable this limit check. |
-| HeaderRowCount | N | By default, this value will be automatically set to `1` if any **ColumnHeader** source types are used. But you can override the automatic behaviour when needed. |
+| HeaderRowCount | N | By default, this value will be automatically set to `1` if any **ColumnHeader** source types are used. But you can override the automatic behaviour when needed. See the [[Header]] topic for more details. |
+| IgnoredLeadingHeaderRowCount<br>v21.4.3+ | N | Defaults to 0, and allows some leading rows to be excluded from affecting column names. See the [[Header]] topic for more details. |
+| IgnoredTrailingingHeaderRowCount<br>v21.4.3+ | N | Defaults to 0and allows some trailing rows to be excluded from affecting column names. See the [[Header]] topic for more details. |
 | NoDataRowsExpected | N | When `true`, all data must come from a `PrefaceRegex` source. |
 | CommentLinePrefix | N | If set, and data row which begins with the prefix string will be treated as a comment and the entire data row will be ignored. |
 | FooterStartsWith<br>v20.3.16+ | N | When set, data rows will stop being processed if the given text string is encountered. |
