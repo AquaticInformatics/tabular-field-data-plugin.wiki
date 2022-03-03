@@ -18,7 +18,7 @@ It's important to understand when you should [[Use with the FieldVisitHotFolderS
 The Tabular plugin considers each CSV file to have 4 areas:
 
 - **Preface** (an optional area, a set of text lines, from which data can be extracted)
-- **Header** (an optional area, usually a single line, with one header column for every data column)
+- **[[Header]]** (an optional area, usually a single line, with one header column for every data column)
 - **DataRows** (the area of repeating data. Each line is parsed indepedently of other data row lines)
 - **Footer** (an optional area, supported from v20.3.16+, which marks the end of data rows. Once the footer is encountered, parsing will stop)
 
