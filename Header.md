@@ -87,22 +87,22 @@ Notice that the column names `Location`, `Start Time`, and `Air Temp °` are all
 
 # Example 3 - A multi-line header, but ignoring some trailing lines
 
-Consider this next CSV variant, containing a separating line between the header and the data:
+Consider this next CSV variant, containing some separating lines between the header and the data:
 
 ```csv
         , Start, Air
 Location,  Time, Temp
 ======================
-
+======================
 LOC1, 2020-04-01, 12.5
 LOC2, 1985-02-15, -3.5
 ```
 
-We'll need to ingore that line of equals, and the line after it, to make the TOML work.
+We'll need to ingore those line of equals, to make the TOML work.
 
 ```toml
 HeaderRowCount = 4 # Two lines of columns followed by two lines of cruft
-IgnoredTrailingHeaderRows = 2 # This ignores the === and the blank line that follows
+IgnoredTrailingHeaderRows = 2 # This ignores the === lines that follow
 Location = '@Location'
 Time = '@Start Time'
 
