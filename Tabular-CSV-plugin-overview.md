@@ -70,6 +70,8 @@ This will create 3 visits:
 
 Sparse data row support is a key feature which enables much of the flexibility of the Tabular CSV plugin.
 
+Sometimes your CSV can be very sparse, with multiple [`[[Readings]]`](./Readings) configurations. You may want to consider setting `SkipVisitIfNoActivities = true` to avoid creating empty visits (with only a timestamp) when all the reading columns are empty.
+
 ## Processing sequence is controlled by the `Priority` value
 
 The plugin can have many active configurations at once, and as CSV files are uploaded to the plugin, each configuration will attempt to parse the CSV data according to its configuration. If a configuration is unable to parse the CSV file, then next configuration is tried. The first configuration that can successfully parse the CSV file will "win", and the extracted data will be submitted to AQTS.
