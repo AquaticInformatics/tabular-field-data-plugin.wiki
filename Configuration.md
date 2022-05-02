@@ -2,7 +2,7 @@
 
 The Configuration definition derives from the [[TimeRangeActivity]] definition, and includes all of the base class properties.
 
-| 48 Properties | Required | Description |
+| 49 Properties | Required | Description |
 |---|---|---|
 | Id | N | An identification name for this configuration, used in debugging messages when something goes wrong. If omitted, the name of source TOML file or global settings will be used. |
 | Priority | N | Defaults to `Priority = 1`. Configurations are processed in priority order, starting from 1, and incrementing upwards until all configurations have been tried. Configurations with a value of 0 or less and considered disabled. `Priority` values do not need to be unique or consecutive. |
@@ -25,9 +25,10 @@ The Configuration definition derives from the [[TimeRangeActivity]] definition, 
 | [[StrictMode]] | N | Defaults to `StrictMode = true`. Enables or disables some strict configuration validation logic, which will warn you if your configuration makes no sense. |
 | [[Location]] | N | This property sets the location identifier of the visit data. See the [[Location]] page for more details on this property.<br/><br/>If no location identifier is set, then the configuration will not be able to parse data from CSV files uploaded to the main Springboard drop target. Instead, your users will need to open a specific location in Location Details, and then upload the CSV file directly to that selected location. |
 | UtcOffset - v20.3.12+ | N | If set, this UTC offset will be used to resolve ambiguous timestamps.<br/>If not set, assume the location's configured UTC offset.<br/><br/>See the [[Timestamp]] page for supported UTC offset patterns. |
+| SkipVisitIfNoActivities - v21.4.6+ | N | Defaults to `SkipVisitIfNoActivities  = false`.<br/><br/>When `true`, a visit will not be created from a data row unless it has at least one non-empty activity (eg. a reading or a discharge measurement). This is a useful setting to control when importing very wide-but-sparse CSV files where all the times are extracted from one column. It avoids creating empty visits with no real data other than a timestamp. |
 | Time<br/>Times<br/>StartTime<br/>StartTimes<br/>EndTime<br/>EndTimes<br>DateOnly - v20.3+<br>TimeOnly - v20.3+<br>StartDateOnly - v20.3+<br>StartTimeOnly - v20.3+<br>EndDateOnly - v20.3+<br>EndTimeOnly - v20.3+ | N | 15 inherited [[TimeRangeActivity]] properties.<br/><br/>The Time/StartTime/EndTime properties will be used for any parsed item times, unless overriden by a specific `[section]`. |
 
-A configuration also has these optional sections, to define item-specific properties to be parsed:
+A configuration also has these optional sections, to define activity-specific properties to be parsed:
 
 | Sections | Required | Description |
 |---|---|---|
