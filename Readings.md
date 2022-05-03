@@ -50,4 +50,55 @@ AllowEmptyValues = 'true' # Create a temperature reading, even when the 'Tempera
 
 Many field visit reading CSVs will use a non-numeric text value to indicate that the parameter was measured, but the reading had no numeric value.
 
+Common non-detect values might be `ND` or `NA` or sometimes a less-than or greater-than qualifier like `< 1.0` or `> 200`.
 
+The default behaviour is to reject any non-numeric text as invalid, causing the entire row to be ignored.
+
+With this temperature CSV:
+```cav
+Location, Time, Temp, Comment
+LOC1, 2020-Apr-01 12:00, 12.5,
+LOC1, 2021-Apr-01 12:00, > 60, Waay too hot!
+```
+
+And this `[Reading]` configuration:
+
+```toml
+[Reading]
+Value = '@Temp'
+Comment = '@Comment'
+ParameterId = 'TA'
+UnitId = 'degC'
+```
+
+Line 3 will generate an error:
+```
+ERROR: Ignoring invalid CSV row: Line 3 'Readings[1].Value.ColumnHeader='Temp'': '> 60' is an invalid number.
+```
+
+A `[Reading]` section can be configured to allow non-detect values in either of two ways:
+- By setting `AllowNonDetects = 'true'`.
+- By setting the `NonDetectPrefix` property to any non-empty string. This prefix will be copied to the reading comment before the non-numeric text value.
+
+When a non-detect value is encountered, an empty reading will be created, storing the non-numeric text as the start of the reading comment.
+
+```toml
+[Reading]
+Value = '@Temp'
+Comment = '@Comment'
+ParameterId = 'TA'
+UnitId = 'degC'
+AllowNonDetects = 'true'
+```
+The above configuration will cause Line 3 to create an empty reading with two-line comment of `> 60\nWaay too hot!`.
+
+You could also just set the `NonDetectPrefix` property. That will be enough of a hint to enable non-detect support.
+```toml
+[Reading]
+Value = '@Temp'
+Comment = '@Comment'
+ParameterId = 'TA'
+UnitId = 'degC'
+NonDetectPrefix = 'Non-detect value: '
+```
+The reading comment would be `Non-detect value: > 60\nWaay too hot!`.
