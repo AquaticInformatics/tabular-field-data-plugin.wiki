@@ -62,8 +62,10 @@ LOC1, 2021-Apr-01 12:00, > 60, Waay too hot!
 ```
 
 And this `[Reading]` configuration:
-
 ```toml
+Location = '@Location'
+Time = '@Time'
+
 [Reading]
 Value = '@Temp'
 Comment = '@Comment'
@@ -83,6 +85,9 @@ A `[Reading]` section can be configured to allow non-detect values in either of 
 When a non-detect value is encountered, an empty reading will be created, storing the non-numeric text as the start of the reading comment.
 
 ```toml
+Location = '@Location'
+Time = '@Time'
+
 [Reading]
 Value = '@Temp'
 Comment = '@Comment'
@@ -94,6 +99,9 @@ The above configuration will cause Line 3 to create an empty reading with two-li
 
 You could also just set the `NonDetectPrefix` property. That will be enough of a hint to enable non-detect support.
 ```toml
+Location = '@Location'
+Time = '@Time'
+
 [Reading]
 Value = '@Temp'
 Comment = '@Comment'
