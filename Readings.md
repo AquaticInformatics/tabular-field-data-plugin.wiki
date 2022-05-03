@@ -29,6 +29,8 @@ The Reading definition derives from the [[Activity]] definition, and includes al
 | MeasurementDetailsTapeCorrection | N | |
 | MeasurementDetailsWaterLevel | N | |
 | AllowEmptyValues | N | When set to the string `'true'`, create a reading with no value when both `ParameterId` and `UnitId` have values. |
+| AllowNonDetects - v21.4.6+ | N | When set the the string `'true'`, allow a non-numeric value to create an empty reading, adding the non-numeric value as a reading comment.<br/><br/>This property can be inferred to be true if the `NonDetectPrefix` property is set. |
+| NonDetectPrefix - v21.4.6+ | N | When not empty and when a non-numeric value is detected, the prefix will be added to reading comment line, followed by the text value. See [Readings with non-detects](#readings-with-non-detects) for more details. |
 
 ### Readings with empty values
 
@@ -43,3 +45,9 @@ UnitId = 'degC'
 Value = '@Temperature'
 AllowEmptyValues = 'true' # Create a temperature reading, even when the 'Temperature' column is empty
 ```
+
+### Readings with non-detects
+
+Many field visit reading CSVs will use a non-numeric text value to indicate that the parameter was measured, but the reading had no numeric value.
+
+
