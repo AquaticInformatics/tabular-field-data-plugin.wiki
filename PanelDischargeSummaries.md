@@ -6,7 +6,7 @@ The PanelDischargeSummarydefinition derives from the [[DischargeActivity]] defin
 |---|---|---|
 | All 46 properties | N | 46 inherited [[DischargeActivity]] properties. |
 | SectionDischarge | N | If omitted, the `TotalDischarge` property value of the [[DischargeActivity]] will be used. |
-| StartPoint | N | If set, must be one of: <br/> - `LeftEdgeOfWater` <br/> - `RightEdgeOfWater` |
+| StartPoint | N | If set, must be one of: <br/> - `LeftEdgeOfWater` <br/> - `RightEdgeOfWater`<br/><br/>The AQTS Field Data UI allows the property to remain unset (blank), but the field data plugin interface requires a value, so it defaults to `LeftEdgeOfWater`. |
 | DischargeMethod | N | If set, must be one of: <br/> - `MidSection` <br/> - `MeanSection` |
 | VelocityAverageValue | N | |
 | VelocityObservationMethod | N | If set, must be one of: <br/> - `OneAtPointFive` <br/> - `OneAtPointSix` <br/> - `OneAtPointTwoAndPointEight` <br/> - `OneAtPointTwoPointSixAndPointEight` <br/> - `FivePoint` <br/> - `SixPoint` <br/> - `ElevenPoint` <br/> - `Surface` |
