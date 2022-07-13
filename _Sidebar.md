@@ -34,3 +34,4 @@
     20. [[EngineeredStructureDischarges]]
 5. [[Examples]]
 6. [[Plugin Roadmap]]
+7. [[Plugin Limitations]]
