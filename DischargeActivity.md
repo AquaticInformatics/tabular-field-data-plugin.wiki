@@ -42,5 +42,7 @@ The DischargeActivty definition is an "abstract class", sharing its 46 propertie
 | GageHeightComments - v21.3+ | N | |
 | GageHeightAdjustmentAmount - v21.3+ | N | |
 | GageHeightReferencePointName - v21.4.1 | N | If set, the named reference point must already be defined for this location. If not set, the gage height measurement is assumed to be the local assumed datum for the location. |
+| MeasurementLocationToGage | Can't be set | This property can only be set manually in the Field Data editor. The TabularCSV plugin is not able to set this property. |
+| DistanceToGage | Can't be set | This property can only be set manually in the Field Data editor. The TabularCSV plugin is not able to set this property. |
 | [`[GageHeightMeasurement]`](./GageHeightMeasurements)<br/>[`[[GageHeightMeasurements]]`](./GageHeightMeasurements) | N | A list of gage height measurements for the discharge activity. |
 
