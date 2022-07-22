@@ -10,8 +10,8 @@ The Reading definition derives from the [[Activity]] definition, and includes al
 | ParameterId | Y | |
 | UnitId | Y | |
 | ReadingType | N | If set, must be one of these values: <br/> - `RoutineBefore` <br/> - `Routine` <br/> - `RoutineAfter` <br/> - `ResetBefore` <br/> - `ResetAfter` <br/> - `CleaningBefore` <br/> - `CleaningAfter` <br/> - `AfterCalibration` <br/> - `ReferencePrimary` <br/> - `Reference` <br/> - `ExtremeMin` <br/> - `ExtremeMax` |
-| GradeCode | N | |
-| GradeName | N | |
+| GradeCode | N | Either the `GradeCode` or `GradeName` property can be configured to assign a numeric grade code or a text grade name from your data. If both properties are set, the `GradeName` will be used and the `GradeCode` will be ignored. |
+| GradeName | N | Either the `GradeCode` or `GradeName` property can be configured to assign a numeric grade code or a text grade name from your data. If both properties are set, the `GradeName` will be used and the `GradeCode` will be ignored. |
 | Method | N | If set, must be one of the parameter-specific [[Method Code]] values shown in the **System Config** app's **Methods** tab. If blank/empty, the reading will be imported with the `DefaultNone` method code, which applies to all parameters.<br/><br/>This is the **Method Code** value, not the **Method Name** value. (ie. `HGENCODER`, not `Encoder`) |
 | Publish | N | |
 | ReferencePointName | N | If set, the named reference point must already be defined for this location, or the visit will not be imported.<br/><br/>Only one of the `ReferencePointName` or `UseLocationDatumAsReference` properties can be set for any reading. |
