@@ -30,8 +30,8 @@ The DischargeActivty definition is an "abstract class", sharing its 46 propertie
 | AdjustmentType | N | If set, must be one of: <br/> - `Percentage` <br/> - `Amount` |
 | AdjustmentAmount | N | If set, the total discharge is adjusted by this amount. |
 | ReasonForAdjustment | N | If set, must be one of: <br/> - `Unspecified` <br/> - `Measured` <br/> - `AdjustedForStorage` <br/> - `AdjustedForOtherFlows` <br/> - `MainChannelFlowOnly` <br/> - `AdjustedForTidalEffect` <br/> - `AdjustedForOtherFactors` |
-| GradeCode | N | |
-| GradeName | N | |
+| GradeCode | N | Either the `GradeCode` or `GradeName` property can be configured to assign a numeric grade code or a text grade name from your data. If both properties are set, the `GradeName` will be used and the `GradeCode` will be ignored. |
+| GradeName | N | Either the `GradeCode` or `GradeName` property can be configured to assign a numeric grade code or a text grade name from your data. If both properties are set, the `GradeName` will be used and the `GradeCode` will be ignored. |
 | UncertaintyType | N | If set, must be one of: <br/> - `None` <br/> - `Quantitative` <br/> - `Qualitative` |
 | QualityAssuranceComments | N | |
 | QuantitativeUncertainty | N | This number is stored as a percentage. A value of `2.75` represents a 2.75% uncertainty. |
