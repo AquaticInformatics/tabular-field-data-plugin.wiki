@@ -2,9 +2,9 @@
 
 The Reading definition derives from the [[Activity]] definition, and includes all of the base class properties.
 
-| 31 Properties | Required | Description |
+| 32 Properties | Required | Description |
 |---|---|---|
-| Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times<br>DateOnly - v20.3+<br>TimeOnly - v20.3+ | N | 7 inherited [[Activity]] properties. |
+| Comment<br/>MergeWithComment<br/>MergeWithComments<br/>Time<br/>Times<br>DateOnly - v20.3+<br>TimeOnly - v20.3+<br/>Disabled - v21.4.12+ | N | 8 inherited [[Activity]] properties. |
 | Value | Y | Required, unless `AllowEmptyValues` is `'true'`. See [readings with empty values](#readings-with-empty-values) for details. |
 | AdjustmentAmount - v21.3+ | N | If omitted, the imported reading's value will just be the `Value` property.<br/><br/>Staring with v21.3 of the plugin: If `AdjustmentAmount` property is set, the `Value` property becomes the reading's "observed value" and reading's value becomes the addition of the observed value and the adjustment amount. |
 | ParameterId | Y | |
