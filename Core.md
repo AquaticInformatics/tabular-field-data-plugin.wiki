@@ -6,7 +6,7 @@ The Core definition is an abstract class, used to represent some field visit act
 |---|---|---|
 | Comment | N | Sets the comment on the activity. |
 | MergeWithComment<br/>`[[MergeWithComments]]` | N | These properties will be merged with the main comment. |
-| Disabled - v21.4.12+ | N | When `'true'` the activity will not be imported, even when other properties are set. |
+| Disabled - v21.4.12+ | N | When `'true'` the activity will not be imported, even when other properties are set. See [[Disabled activities]] for more details. |
 
 Most configurations will only ever need to use the single `[Comment]` field, but the mergable fields are there if you have a special edge case.
 
