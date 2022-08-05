@@ -4,9 +4,9 @@ v20.3+ adds TabularCSV support for volumetric discharge activities.
 
 The VolumetricDischarge definition derives from the [[DischargeActivity]] definition, and includes all of the base class properties.
 
-| 52 Properties | Required | Description |
+| 53 Properties | Required | Description |
 |---|---|---|
-| All 46 properties | N | 46 inherited [[DischargeActivity]] properties. |
+| All 47 properties | N | 47 inherited [[DischargeActivity]] properties. |
 | SectionDischarge | N | If omitted, the `TotalDischarge` property value of the [[DischargeActivity]] will be used. |
 | ContainerVolume | N | The size of the container useds for any measurements. |
 | ContainerUnitId | N | The unit ID of the container, which must be part of the `Volume` unit group. |
@@ -15,7 +15,7 @@ The VolumetricDischarge definition derives from the [[DischargeActivity]] defini
 
 # VolumetricReading Details
 
-| 7 Properties | Required | Description |
+| 8 Properties | Required | Description |
 |---|---|---|
 | IsUsed | N | If omitted, defaults to `true`. |
 | Name | Y | Each volumetric reading must have an non-empty name. |
@@ -24,3 +24,4 @@ The VolumetricDischarge definition derives from the [[DischargeActivity]] defini
 | StartingVolume | N | The container volume at the start of the reading. |
 | EndingVolume | N | The container volume at the end of the reading. |
 | VolumeChange | N | The change in container volume over the duration of the reading. |
+| Disabled - v21.4.12+ | N | When `'true'` the activity will not be imported, even when other properties are set. |
