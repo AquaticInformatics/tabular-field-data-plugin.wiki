@@ -3,9 +3,10 @@
 2. [[Use with the FieldVisitHotFolderService]]
 3. [[TOML Syntax]]
     1. [[Extracting property values from CSV]]
-    2. [[PrefaceRegex]] can grab values from anywhere
-    3. [[Single or double brackets. Which is it?]]
-    4. Use [[Aliases]] to transform your data
+    2. [[Importing Excel files]]
+    3. [[PrefaceRegex]] can grab values from anywhere
+    4. [[Single or double brackets. Which is it?]]
+    5. Use [[Aliases]] to transform your data
 4. [[Configuration Fields]]
     1. [[Abstract classes]]
         1. [[Core]]
