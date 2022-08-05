@@ -24,4 +24,4 @@ The VolumetricDischarge definition derives from the [[DischargeActivity]] defini
 | StartingVolume | N | The container volume at the start of the reading. |
 | EndingVolume | N | The container volume at the end of the reading. |
 | VolumeChange | N | The change in container volume over the duration of the reading. |
-| Disabled - v21.4.12+ | N | When `'true'` the activity will not be imported, even when other properties are set. |
+| Disabled - v21.4.12+ | N | When `'true'` the activity will not be imported, even when other properties are set. See [[Disabled activities]] for more details. |
