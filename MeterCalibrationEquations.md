@@ -11,4 +11,4 @@ The calibration equation is expressed in the form of `velocity = revolutions * s
 | RangeEnd | N | The end of the X range to which this calibration applies. |
 | Intercept | Y | The intercept of the calibration line when X = `0`. |
 | InterceptUnitId | Y | The unit of the intercept. This should be a unit in the `Velocity` unit group. |
-| Disabled - v21.4.12+ | N | When `'true'` the activity will not be imported, even when other properties are set. |
+| Disabled - v21.4.12+ | N | When `'true'` the activity will not be imported, even when other properties are set. See [[Disabled activities]] for more details. |
