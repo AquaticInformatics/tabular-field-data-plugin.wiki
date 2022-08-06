@@ -110,3 +110,63 @@ FixedValue = 'degC' # The same string value as the short form
 ```
 
 As your configurations get more complex, the short form syntax helps you keep the overall number of lines as small as practical.
+
+### Repeating column headers are automatically made unique in v21.4.12+
+
+CSV files can often be generated with the same header name repeated more than once.
+
+Consider this variation of the air temperature example CSV:
+
+```csv
+Location, Time, Value
+LOC1, 2020-04-01T00:00:00Z, 12.5
+LOC2, 1988-04-01T00:00:00Z, -2.5
+```
+
+That CSV is parsed with this TOML:
+
+```toml
+Location = '@Location'
+Time = '@Time'
+
+[Reading]
+Value = '@Value'
+ParameterId = 'TA'
+UnitId = 'degC'
+```
+
+What if two more columns were added, to represent wind speed and direction:
+
+```csv
+Location, Time, Value, Value, Value
+LOC1, 2020-04-01T00:00:00Z, 12.5, 3.5, 187
+LOC2, 1988-04-01T00:00:00Z, -2.5, 4.5, 24
+```
+
+Now we have three parameter value columns, all named `Value`. So how can a `Value = '@Value'` column selector work?
+
+To resolve the ambiguity, v21.4.12 of the TabularCsv plugin added logic to automatically ensure column headers are unique. It does this by detecting duplicate column headers, and appending "#{index}" to each in sequence.
+
+Essentially, the plugin sees the `Location, Time, Value, Value, Value` header row as `Location, Time, Value#1, Value#2, Value#3`.
+
+This allows the following TOML to parse the new CSV:
+
+```toml
+Location = '@Location'
+Time = '@Time'
+
+[[Readings]]
+Value = '@Value#1'
+ParameterId = 'TA'
+UnitId = 'degC'
+
+[[Readings]]
+Value = '@Value#2'
+ParameterId = 'US'
+UnitId = 'km/hr'
+
+[[Readings]]
+Value = '@Value#3'
+ParameterId = 'UD'
+UnitId = 'deg'
+```
