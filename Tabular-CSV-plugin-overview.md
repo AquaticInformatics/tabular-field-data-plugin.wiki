@@ -1,4 +1,4 @@
-The Tabular CSV plugin allows for many types of CSV files to be imported into AQUARIUS Time Series as field visits.
+The Tabular CSV plugin allows for many types of CSV files (and now [Excel files too!](./Importing-Excel-files)) to be imported into AQUARIUS Time Series as field visits.
 
 [Test drive the plugin here](https://aquaticinformatics.github.io/tabular-field-data-plugin/test-drive/), from the comfort of your browser!
 
