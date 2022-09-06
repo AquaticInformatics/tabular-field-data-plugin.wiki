@@ -44,3 +44,67 @@ If the .NET WASM version was updated since the project was last published (eg. i
 
 [This commit](https://github.com/AquaticInformatics/tabular-field-data-plugin/commit/97e8c49f8a694ca2d88c92cc9d187cc5e308986d) includes that type of change, when the version of .NET was bump to v 6.0.8.
 
+# Fiddly bits within the software
+
+There are some non-obvious design choices you may encounter. Hopefully you will find them documented here if you are doing some maintenance work.
+
+## BlazorTestDrive fiddly bits
+
+### Quirk 1 - All the example TOML and CSV files are embedded resources and can be permalinked
+
+The [Examples.cs](https://github.com/AquaticInformatics/tabular-field-data-plugin/blob/master/src/BlazorTestDrive/Examples.cs) file contains the definition of all the canned examples shown by the test drive page.
+
+Each example has an `Id` property which is used as its `#anchor` tag, so that you can permalink to an example like https://aquaticinformatics.github.io/tabular-field-data-plugin/test-drive/?example=French
+
+Each example also assumes that two files are added to the [Examples folder](https://github.com/AquaticInformatics/tabular-field-data-plugin/tree/master/src/BlazorTestDrive/Examples) with `{Id}.toml` and `{id}.csv` have been added as [Embedded Resources](https://github.com/AquaticInformatics/tabular-field-data-plugin/blob/master/src/BlazorTestDrive/BlazorTestDrive.csproj#L11-L55).
+
+### Quirk 2 - The UX for the test drive page isn't great.
+
+When the plugin can successfully parse the CSV file using the TOML, the resulting visits are just splatted into a big HTML table underneath the Details text.
+
+This isn't great, but it gets the job done for now.
+
+https://github.com/AquaticInformatics/tabular-field-data-plugin/blob/master/src/BlazorTestDrive/Pages/Index.razor#L96
+
+Adding some CSS styling to this vanilla HTML table would be nice.
+
+Or even better, we should add some horizontal tabs along the top, and populate each tab with a different table of results, and a count of each item in the tab name.
+- First tab - The Test Drive page itself
+- Visits (10)
+- Readings (30)
+- Inspections (0)
+- ...
+
+### Quirk 3 - Excel parsing support is chicken-and-egg.
+
+[TabularCsv can parse Excel files as of v21.4.12](https://github.com/AquaticInformatics/tabular-field-data-plugin/wiki/Importing-Excel-files), but it does so by select one sheet within an Excel workbook. By default, the first sheet within the workbook is selected, but the TOML configuration can override that, selecting a sheet by name or index using the `SheetName = 'Monthly Totals'` or `SheetNumber = 4` properties.
+
+So when the `Try It!` button is clicked, the Blazor app needs to inspect the TOML to see if the configuration has overriden the default sheet selection.
+
+The quirk is that the TOML might not actually be valid when the button is clickde, so you can't use the TOML parser without the risk of some clunky expression is being thrown. So instead, the Blazor page uses some regular expressions to try to find any SheetName or SheetNumber references, without really caring if the TOML is valid.
+
+That [quirky Excel sheet inspection code lives here](https://github.com/AquaticInformatics/tabular-field-data-plugin/blob/master/src/BlazorTestDrive/Pages/Index.razor#L854-L888).
+
+## TabularCsv plugin fiddly bits
+
+### Quirk 4 - Short-form syntax is key to TabularCSV usability
+
+The "short-form syntax" is a feature of the TabularCSV plugin which greatly reduces the number of lines of TOML required to represent any configuration, while still supporting any possible configuration.
+
+See the [Long form vs short form syntax](https://github.com/AquaticInformatics/tabular-field-data-plugin/wiki/Extracting-property-values-from-CSV#long-form-vs-short-form-syntax) page for the user-focused description of this feature.
+
+The code which implements the short form syntax is found in the `ConfigurationLoader` class [here (to override some default TOML parser logic)](https://github.com/AquaticInformatics/tabular-field-data-plugin/blob/master/src/TabularCsv/ConfigurationLoader.cs#L94-L125) and [here (to use regular expressions to match the different short-form combinations)](https://github.com/AquaticInformatics/tabular-field-data-plugin/blob/master/src/TabularCsv/ConfigurationLoader.cs#L502-L549).
+
+### Quirk 5 - All activities are optional and can be disabled
+
+The TabularCsv plugin supports [sparse data rows](https://github.com/AquaticInformatics/tabular-field-data-plugin/wiki/Tabular-CSV-plugin-overview#data-rows-can-be-sparse) and [disabled activities](https://github.com/AquaticInformatics/tabular-field-data-plugin/wiki/Disabled-activities).
+
+You'll see the code logic for this in the `RowParser.cs` class, with each activity parser quickly checking:
+- If the activity has been disabled via the `IsDefinitionDisabled(definition)` predicate
+- If the activity's required properties are empty
+
+Examples:
+- [Inspection activity](https://github.com/AquaticInformatics/tabular-field-data-plugin/blob/master/src/TabularCsv/RowParser.cs#L820-L826)
+- [ADCP discharge activity](https://github.com/AquaticInformatics/tabular-field-data-plugin/blob/master/src/TabularCsv/RowParser.cs#L1002-L1008)
+
+If either condition is true, a `null` is returned to indicate no activity has been parsed.
