@@ -2,7 +2,7 @@ This page is intended for TabularCSV developers (a very small group), not for Ta
 
 # The BlazorTestDrive project
 
-This [BlazorTestDrive] project is a Blazor WebAssembly project which:
+This [BlazorTestDrive](https://github.com/AquaticInformatics/tabular-field-data-plugin/tree/master/src/BlazorTestDrive) project is a Blazor WebAssembly project which:
 - [Runs completely in browser](https://aquaticinformatics.github.io/tabular-field-data-plugin/test-drive/) hosted for free as a GitHub Pages static website.
 - Doesn't communicate with any AQTS server
 - Runs the latest build of the TabularCsv plugin in the browser
